@@ -1,0 +1,25 @@
+---
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  stats: Stat[];
+}
+
+const { stats } = Astro.props;
+---
+
+<div class="py-12 bg-surface border-y border-white/5">
+  <div class="max-w-content mx-auto px-6">
+    <dl class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      {stats.map(({ value, label }, i) => (
+        <div class={`animate-on-scroll delay-${i * 100}`}>
+          <dt class="font-heading font-bold text-3xl md:text-4xl text-gold mb-2">{value}</dt>
+          <dd class="text-ink-muted text-sm font-body">{label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</div>

@@ -1,0 +1,260 @@
+---
+import Layout from '../components/layout/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Section from '../components/ui/Section.astro';
+import Button from '../components/ui/Button.astro';
+import FeatureGrid from '../components/sections/FeatureGrid.astro';
+import NumberedProcess from '../components/sections/NumberedProcess.astro';
+import TestimonialGrid from '../components/sections/TestimonialGrid.astro';
+import FAQAccordion from '../components/sections/FAQAccordion.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import GHLEmbed from '../components/content/GHLEmbed.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import BreadcrumbList from '../components/seo/BreadcrumbList.astro';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How much does Xelik coaching cost?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Pricing varies based on the coach and program. We share full pricing on your free consultation call so you know exactly what you are getting before you commit.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I communicate with my coach?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'All communication happens through the Trainerize app. You can message your coach directly, submit check-ins with photos and notes, and receive feedback on your progress each week.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What if I have injuries or physical limitations?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'All Xelik programs are built around you. Tell us your limitations upfront and your coach will design around them. Most clients with injuries see significant improvement with proper coaching.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do I need a gym membership?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. We build programs for all environments, including home gyms, commercial gyms, and bodyweight-only setups. Tell us what equipment you have and we will design accordingly.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How quickly will I see results?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Most clients feel different within 2 weeks and see measurable results within 4-8 weeks depending on their goal. Sustainable results take consistent effort and the right program, not shortcuts.',
+      },
+    },
+  ],
+};
+
+const faqs = [
+  {
+    question: 'How much does Xelik coaching cost?',
+    answer: 'Pricing varies based on the coach and program. We share full pricing on your free consultation call so you know exactly what you are getting before you commit.',
+  },
+  {
+    question: 'How do I communicate with my coach?',
+    answer: 'All communication happens through the Trainerize app. You can message your coach directly, submit check-ins with photos and notes, and receive feedback on your progress each week.',
+  },
+  {
+    question: 'What if I have injuries or physical limitations?',
+    answer: 'All Xelik programs are built around you. Tell us your limitations upfront and your coach will design around them. Most clients with injuries see significant improvement with proper coaching.',
+  },
+  {
+    question: 'Do I need a gym membership?',
+    answer: 'No. We build programs for all environments, including home gyms, commercial gyms, and bodyweight-only setups. Tell us what equipment you have and we will design accordingly.',
+  },
+  {
+    question: 'How quickly will I see results?',
+    answer: 'Most clients feel different within 2 weeks and see measurable results within 4-8 weeks depending on their goal. Sustainable results take consistent effort and the right program, not shortcuts.',
+  },
+];
+
+const clientTypes = [
+  {
+    icon: '🌱',
+    title: 'Fitness Beginners',
+    body: 'Never worked with a coach before? That is exactly where Xelik starts. We build your foundation right so you avoid the injuries and plateaus that derail most beginners.',
+  },
+  {
+    icon: '⚡',
+    title: 'Performance-Driven Athletes',
+    body: 'Competing, sport-specific goals, or advanced periodization needs. Our coaches specialize in getting serious athletes to the next level without burning them out.',
+  },
+  {
+    icon: '🔄',
+    title: 'Habit and Lifestyle Changers',
+    body: 'You know what to do, but you are not doing it consistently. Xelik coaches build the accountability structure and nutrition strategy to make consistency your default mode.',
+  },
+  {
+    icon: '⏱',
+    title: 'Busy Professionals',
+    body: 'Limited time does not mean limited results. We build efficient programs that fit your schedule and deliver maximum return on every hour you put in.',
+  },
+];
+
+const features = [
+  {
+    icon: '📋',
+    title: 'Personalized Program',
+    body: 'Built for your body, your goals, and your equipment. Not a template with your name on it.',
+  },
+  {
+    icon: '🥗',
+    title: 'Nutrition Guidance',
+    body: 'Macro targets, meal timing, and practical strategies you can actually follow long-term.',
+  },
+  {
+    icon: '📆',
+    title: 'Coach Check-ins',
+    body: 'Weekly check-ins with your coach to review progress, adjust the plan, and keep momentum.',
+  },
+  {
+    icon: '📊',
+    title: 'Progress Tracking',
+    body: 'Trainerize tracks your training logs, body measurements, and fitness benchmarks automatically.',
+  },
+  {
+    icon: '👥',
+    title: 'Community Access',
+    body: 'Join the Xelik community of clients and coaches for motivation, accountability, and shared learning.',
+  },
+  {
+    icon: '♾',
+    title: 'Long-Term Focus',
+    body: 'We do not build 6-week programs. We build habits and systems that work for years.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Free Consultation',
+    body: 'Jump on a 20-minute call with our team. We learn your goals, your history, and what has and has not worked for you.',
+  },
+  {
+    title: 'Get Matched',
+    body: 'We match you with the Xelik coach who is the right fit for your goal, personality, and schedule.',
+  },
+  {
+    title: 'Start Training',
+    body: 'Your coach delivers your program through the Trainerize app. You train, check in, and get better every week.',
+  },
+];
+
+const testimonials = [
+  {
+    quote: 'My Xelik coach adjusted my program three times in the first month based on what I was feeling. That responsiveness is what separates real coaching from just buying a PDF.',
+    name: 'Evan K.',
+    result: 'Added 45 lbs to deadlift in 10 weeks',
+    initials: 'EK',
+  },
+  {
+    quote: 'I was scared to start because I have never done anything structured. My coach started me where I actually was and built from there. No judgment, no rushing. Now I cannot imagine not having a program.',
+    name: 'Karinee S.',
+    result: 'First pull-up after 8 weeks of coaching',
+    initials: 'KS',
+  },
+  {
+    quote: 'As someone with a bad lower back I was skeptical any coach could really work around my limitations. Xelik proved me wrong. The programming is thoughtful in ways I have not seen anywhere else.',
+    name: 'Marcus T.',
+    result: 'Back pain eliminated, squatting 225 lbs',
+    initials: 'MT',
+  },
+];
+---
+
+<Layout
+  title="Find an Online Personal Trainer | Xelik Coaching"
+  description="Xelik matches you with a certified personal trainer for a customized fitness and nutrition plan. Get started with a free consultation today."
+>
+  <JsonLd schema={faqSchema} />
+  <BreadcrumbList crumbs={[{ name: 'Home', href: '/' }, { name: 'Clients', href: '/clients' }]} />
+
+  <!-- Hero -->
+  <Hero eyebrow="Online Personal Training">
+    <h1 class="font-heading font-extrabold text-4xl md:text-6xl text-ink mb-6 max-w-2xl mx-auto leading-tight">
+      Find Your <span class="text-gold">Coach</span>
+    </h1>
+    <p class="text-ink-muted text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-8">
+      Stop guessing. Get a certified online personal trainer who builds your program, tracks your progress, and adjusts the plan when life happens.
+    </p>
+    <Button href="#signup" variant="primary" size="lg">Sign Up for Coaching</Button>
+  </Hero>
+
+  <!-- Who we coach -->
+  <Section bg="surface">
+    <div class="text-center mb-14 animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">Who We Work With</p>
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">We Coach All Levels. All Goals.</h2>
+    </div>
+    <FeatureGrid features={clientTypes} cols={2} />
+  </Section>
+
+  <!-- What you get -->
+  <Section bg="dark">
+    <div class="text-center mb-14 animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">What's Included</p>
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">Everything You Need to Succeed</h2>
+    </div>
+    <FeatureGrid features={features} cols={3} />
+  </Section>
+
+  <!-- Testimonials -->
+  <Section bg="surface">
+    <TestimonialGrid
+      eyebrow="Client Results"
+      heading="Real People, Real Results"
+      testimonials={testimonials}
+    />
+  </Section>
+
+  <!-- Process -->
+  <Section bg="dark">
+    <NumberedProcess
+      eyebrow="Getting Started"
+      heading="How It Works"
+      steps={steps}
+    />
+  </Section>
+
+  <!-- FAQ -->
+  <Section bg="surface">
+    <FAQAccordion
+      eyebrow="Your Questions"
+      heading="Frequently Asked Questions"
+      faqs={faqs}
+    />
+  </Section>
+
+  <!-- Form -->
+  <Section bg="dark" id="signup">
+    <div class="text-center mb-10 animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">Get Started</p>
+      <h2 class="font-heading font-bold text-3xl text-ink mb-4">Sign Up for Coaching</h2>
+      <p class="text-ink-muted text-base max-w-xl mx-auto">Fill out the form below and we will reach out to schedule your free consultation call.</p>
+    </div>
+    <div class="max-w-xl mx-auto">
+      <GHLEmbed widgetId="E9WDARM9Uqq6jx0AGXZE" title="Sign up for Xelik coaching" minHeight="600px" />
+    </div>
+  </Section>
+
+  <CTABand
+    heading="Your best self is a coach away."
+    subhead="Free consultation. No commitment. Start the right way."
+    primaryCta={{ label: 'Sign Up for Coaching', href: '#signup' }}
+    secondaryCta={{ label: 'Learn About Xelik', href: '/about' }}
+    variant="gold"
+  />
+</Layout>

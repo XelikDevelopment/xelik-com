@@ -1,0 +1,23 @@
+---
+interface Props {
+  reverse?: boolean;
+  image?: string;
+  imageAlt?: string;
+  class?: string;
+}
+
+const { reverse = false, image, imageAlt = '', class: className = '' } = Astro.props;
+---
+
+<div class={`grid grid-cols-1 md:grid-cols-2 gap-12 items-center ${reverse ? 'md:[&>*:first-child]:order-2' : ''} ${className}`}>
+  <div class="animate-on-scroll">
+    <slot name="content" />
+  </div>
+  <div class="animate-on-scroll delay-200">
+    {image ? (
+      <img src={image} alt={imageAlt} class="w-full rounded-2xl object-cover" loading="lazy" />
+    ) : (
+      <slot name="visual" />
+    )}
+  </div>
+</div>

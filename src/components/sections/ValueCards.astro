@@ -1,0 +1,36 @@
+---
+interface Value {
+  icon: string;
+  title: string;
+  body: string;
+}
+
+interface Props {
+  values: Value[];
+  eyebrow?: string;
+  heading?: string;
+  bg?: 'dark' | 'surface';
+}
+
+const { values, eyebrow, heading, bg = 'dark' } = Astro.props;
+const cardBg = bg === 'dark' ? 'bg-surface/60 border-white/8' : 'bg-charcoal/50 border-white/8';
+---
+
+<div>
+  {(eyebrow || heading) && (
+    <div class="text-center mb-14 animate-on-scroll">
+      {eyebrow && <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">{eyebrow}</p>}
+      {heading && <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">{heading}</h2>}
+    </div>
+  )}
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {values.map(({ icon, title, body }, i) => (
+      <div class={`animate-on-scroll rounded-xl border ${cardBg} p-8 text-center`} style={`transition-delay: ${i * 120}ms`}>
+        <div class="text-4xl mb-5">{icon}</div>
+        <h3 class="font-heading font-bold text-lg text-gold mb-4">{title}</h3>
+        <p class="text-ink-muted text-sm leading-7">{body}</p>
+      </div>
+    ))}
+  </div>
+</div>

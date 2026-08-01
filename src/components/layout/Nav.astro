@@ -1,0 +1,106 @@
+---
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/coaches', label: 'Coaches' },
+  { href: '/clients', label: 'Clients' },
+  { href: '/partners', label: 'Partners' },
+  { href: '/blog', label: 'Blog' },
+];
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-charcoal/95 backdrop-blur-sm border-b border-white/5">
+  <div class="max-w-content mx-auto px-6 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-3 shrink-0">
+      <img src="/xe-mark-white-transparent.png" alt="XE" class="h-8 w-auto" width="605" height="512" />
+      <span class="font-heading font-bold text-lg text-ink tracking-wide">Xelik</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
+      {navLinks.map(({ href, label }) => (
+        <a
+          href={href}
+          class={`text-sm font-medium transition-colors duration-150 ${
+            pathname === href || (href !== '/' && pathname.startsWith(href))
+              ? 'text-gold'
+              : 'text-ink-muted hover:text-ink'
+          }`}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Desktop CTA -->
+    <a
+      href="/clients"
+      class="hidden md:inline-flex items-center px-5 py-2 rounded bg-gold text-charcoal font-heading font-bold text-sm hover:bg-gold-light transition-colors duration-150"
+    >
+      Get Started
+    </a>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="nav-toggle"
+      class="md:hidden p-2 text-ink-muted hover:text-ink transition-colors"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-white/5 bg-charcoal"
+    role="dialog"
+    aria-label="Mobile navigation"
+  >
+    <nav class="flex flex-col px-6 py-4 gap-4">
+      {navLinks.map(({ href, label }) => (
+        <a
+          href={href}
+          class={`text-base font-medium py-1 transition-colors duration-150 ${
+            pathname === href || (href !== '/' && pathname.startsWith(href))
+              ? 'text-gold'
+              : 'text-ink-muted hover:text-ink'
+          }`}
+        >
+          {label}
+        </a>
+      ))}
+      <a
+        href="/clients"
+        class="mt-2 inline-flex justify-center items-center px-5 py-2.5 rounded bg-gold text-charcoal font-heading font-bold text-sm"
+      >
+        Get Started
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = !menu?.classList.contains('hidden');
+    menu?.classList.toggle('hidden', isOpen);
+    iconOpen?.classList.toggle('hidden', !isOpen);
+    iconClose?.classList.toggle('hidden', isOpen);
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+  });
+</script>

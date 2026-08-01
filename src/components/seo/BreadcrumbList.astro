@@ -1,0 +1,45 @@
+---
+import JsonLd from './JsonLd.astro';
+
+interface Crumb {
+  name: string;
+  href?: string;
+}
+
+interface Props {
+  crumbs: Crumb[];
+  showUI?: boolean;
+}
+
+const { crumbs, showUI = false } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.name,
+    ...(c.href ? { item: new URL(c.href, Astro.site).href } : {}),
+  })),
+};
+---
+
+<JsonLd schema={schema} />
+
+{showUI && (
+  <nav aria-label="Breadcrumb" class="mb-8">
+    <ol class="flex items-center gap-2 text-sm text-ink-muted">
+      {crumbs.map(({ name, href }, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {href ? (
+            <a href={href} class="hover:text-gold transition-colors">{name}</a>
+          ) : (
+            <span class="text-ink">{name}</span>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

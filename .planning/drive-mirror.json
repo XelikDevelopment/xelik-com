@@ -1,0 +1,31 @@
+{
+  "provisionedAt": "2026-07-31T22:50:00-07:00",
+  "client": "Xelik",
+  "driveRoot": {
+    "id": "1CyqgC1ZE5W3btK7V09nqEAnDQ7zB-LOI",
+    "name": "Sprout-Projects/Xelik",
+    "url": "https://drive.google.com/drive/folders/1CyqgC1ZE5W3btK7V09nqEAnDQ7zB-LOI"
+  },
+  "references": {
+    "competitors": {
+      "id": "1PRsT2diPb0OBy-OdASOyGR9F74uJM_-I",
+      "url": "https://drive.google.com/drive/folders/1PRsT2diPb0OBy-OdASOyGR9F74uJM_-I"
+    },
+    "inspirations": {
+      "id": "1RKyRDTYw2GROlgStz2URIhPxFQxDENly",
+      "url": "https://drive.google.com/drive/folders/1RKyRDTYw2GROlgStz2URIhPxFQxDENly"
+    },
+    "curated": {
+      "id": "1GcXX_uDygZYcEX0Ti5zPzUc7lKhgevkL",
+      "url": "https://drive.google.com/drive/folders/1GcXX_uDygZYcEX0Ti5zPzUc7lKhgevkL"
+    },
+    "primary": {
+      "id": "1CRcg0jR9EsFk-Cx4peX6Iqig9dEAqZ8Q",
+      "url": "https://drive.google.com/drive/folders/1CRcg0jR9EsFk-Cx4peX6Iqig9dEAqZ8Q"
+    },
+    "features": {
+      "id": "1-SAPERHvrLWMTjv2SZ488rTCf9A3L9uh",
+      "url": "https://drive.google.com/drive/folders/1-SAPERHvrLWMTjv2SZ488rTCf9A3L9uh"
+    }
+  }
+}

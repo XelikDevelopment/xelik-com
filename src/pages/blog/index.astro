@@ -1,0 +1,83 @@
+---
+import Layout from '../../components/layout/Layout.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Section from '../../components/ui/Section.astro';
+import BlogCard from '../../components/content/BlogCard.astro';
+import BreadcrumbList from '../../components/seo/BreadcrumbList.astro';
+
+const posts = [
+  {
+    title: 'How Online Fitness Coaching Works (And Why It Beats a Gym Membership)',
+    slug: 'how-online-fitness-coaching-works',
+    date: '2026-07-31',
+    excerpt: 'Online fitness coaching has evolved from basic spreadsheets to a fully-guided experience that beats the gym for most people. Here is exactly how it works and what you get.',
+    category: 'Coaching',
+    featured: true,
+  },
+  {
+    title: 'What to Look for in an Online Personal Trainer',
+    slug: 'what-to-look-for-in-an-online-personal-trainer',
+    date: '2026-07-31',
+    excerpt: 'Not all online personal trainers are built the same. Here is the checklist that separates coaches who produce results from coaches who just sell programs.',
+    category: 'Coaching',
+    featured: false,
+  },
+  {
+    title: 'How to Become an Online Fitness Coach in 2026',
+    slug: 'how-to-become-an-online-fitness-coach-in-2026',
+    date: '2026-07-31',
+    excerpt: 'The online coaching market is growing and the opportunity is real. Here is the complete playbook for going from certified trainer to online coaching business.',
+    category: 'Coaching',
+    featured: false,
+  },
+];
+
+const categories = ['All', 'Coaching', 'Nutrition', 'Performance'];
+---
+
+<Layout
+  title="The XE Blog | Fitness Coaching Insights from Xelik"
+  description="Training advice, nutrition tips, and coaching insights from the Xelik team. Practical fitness content for coaches and clients."
+>
+  <BreadcrumbList crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }]} />
+
+  <!-- Hero -->
+  <Hero eyebrow="Xelik Content" minHeight="min-h-[45vh]">
+    <h1 class="font-heading font-extrabold text-4xl md:text-5xl text-ink mb-4 max-w-2xl mx-auto leading-tight">
+      The <span class="text-gold">XE</span> Blog
+    </h1>
+    <p class="text-ink-muted text-lg max-w-xl mx-auto leading-8">
+      Training, nutrition, and coaching insights from the Xelik team.
+    </p>
+  </Hero>
+
+  <!-- Blog grid -->
+  <Section bg="surface">
+    <!-- Category filter -->
+    <div class="flex flex-wrap gap-2 mb-12 animate-on-scroll">
+      {categories.map((cat, i) => (
+        <button
+          class={`px-4 py-2 rounded-full text-sm font-heading font-bold transition-colors duration-150 ${
+            i === 0
+              ? 'bg-gold text-charcoal'
+              : 'border border-white/10 text-ink-muted hover:border-gold hover:text-gold'
+          }`}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Featured post -->
+    <div class="mb-8">
+      <BlogCard {...posts[0]} featured />
+    </div>
+
+    <!-- Remaining posts -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {posts.slice(1).map((post) => (
+        <BlogCard {...post} />
+      ))}
+    </div>
+  </Section>
+</Layout>

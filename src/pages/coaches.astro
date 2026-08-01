@@ -1,0 +1,208 @@
+---
+import Layout from '../components/layout/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Section from '../components/ui/Section.astro';
+import Button from '../components/ui/Button.astro';
+import FeatureGrid from '../components/sections/FeatureGrid.astro';
+import NumberedProcess from '../components/sections/NumberedProcess.astro';
+import FAQAccordion from '../components/sections/FAQAccordion.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import GHLEmbed from '../components/content/GHLEmbed.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import BreadcrumbList from '../components/seo/BreadcrumbList.astro';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Do I need a certification to coach with Xelik?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A recognized personal training certification (NASM, ISSA, ACE, NSCA, or equivalent) is required. We also review your coaching experience and philosophy, not just your credentials.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What technology do I need to start coaching with Xelik?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Xelik uses Trainerize for program delivery. You need a laptop or desktop computer, a stable internet connection, and a willingness to learn the platform. We provide full onboarding.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does Xelik support coaches?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'You get direct mentorship from Noah and Zaine, access to a coach community, Trainerize software support, and client matching from the Xelik brand. You are not starting from zero.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What are the requirements to apply?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'You need a recognized certification, a professional approach to coaching, and genuine commitment to client outcomes. We evaluate character and process, not just credentials.',
+      },
+    },
+  ],
+};
+
+const faqs = [
+  {
+    question: 'Do I need a certification to coach with Xelik?',
+    answer: 'A recognized personal training certification (NASM, ISSA, ACE, NSCA, or equivalent) is required. We also review your coaching experience and philosophy, not just your credentials.',
+  },
+  {
+    question: 'What technology do I need to start coaching with Xelik?',
+    answer: 'Xelik uses Trainerize for program delivery. You need a laptop or desktop computer, a stable internet connection, and a willingness to learn the platform. We provide full onboarding.',
+  },
+  {
+    question: 'How does Xelik support coaches?',
+    answer: 'You get direct mentorship from Noah and Zaine, access to a coach community, Trainerize software support, and client matching from the Xelik brand. You are not starting from zero.',
+  },
+  {
+    question: 'What are the requirements to apply?',
+    answer: 'You need a recognized certification, a professional approach to coaching, and genuine commitment to client outcomes. We evaluate character and process, not just credentials.',
+  },
+];
+
+const features = [
+  {
+    icon: '🧠',
+    title: 'Mentorship',
+    body: 'Get paired with Noah and Zaine for direct mentorship on programming, client communication, and building your business. Real guidance from coaches who have built this from scratch.',
+  },
+  {
+    icon: '⚙',
+    title: 'Technology',
+    body: 'Trainerize-powered program delivery, client check-in automation, and progress tracking built in. Stop building your own systems and spend more time coaching.',
+  },
+  {
+    icon: '👥',
+    title: 'Community',
+    body: 'Join a network of coaches who share knowledge, refer clients, and hold each other accountable. The Xelik community is an asset you keep building for as long as you coach.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Apply',
+    body: 'Submit your application with your certification, coaching background, and philosophy. We review every application manually.',
+  },
+  {
+    title: 'Get Matched',
+    body: 'After approval, we complete your platform onboarding and pair you with your first Xelik clients based on your specialty.',
+  },
+  {
+    title: 'Start Coaching',
+    body: 'Deliver world-class coaching backed by Xelik tools, mentorship, and community. Build the business you have been working toward.',
+  },
+];
+---
+
+<Layout
+  title="Become an Online Fitness Coach | Xelik Coach Platform"
+  description="Xelik gives coaches the mentorship, technology, and community to build a thriving online coaching business. Apply to join our coach network."
+>
+  <JsonLd schema={faqSchema} />
+  <BreadcrumbList crumbs={[{ name: 'Home', href: '/' }, { name: 'Coaches', href: '/coaches' }]} />
+
+  <!-- Hero -->
+  <Hero eyebrow="Coach with Xelik">
+    <h1 class="font-heading font-extrabold text-4xl md:text-6xl text-ink mb-6 max-w-2xl mx-auto leading-tight">
+      Coach With <span class="text-gold">Xelik</span>
+    </h1>
+    <p class="text-ink-muted text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-8">
+      We give passionate coaches the tools, mentorship, and community to build a coaching business that lasts.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4 mb-12">
+      <Button href="#apply" variant="primary" size="lg">Apply to Coach</Button>
+      <Button href="/about" variant="secondary" size="lg">Meet the Founders</Button>
+    </div>
+
+    <!-- Fitness coaching software keyword support -->
+    <div class="max-w-xl mx-auto">
+      <p class="text-ink-muted/70 text-sm text-center">
+        Powered by Trainerize, the leading fitness coaching software used by 100,000+ coaches worldwide.
+      </p>
+    </div>
+  </Hero>
+
+  <!-- What Xelik Gives Coaches -->
+  <Section bg="surface">
+    <div class="text-center mb-14 animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">The Xelik Advantage</p>
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">What You Get When You Coach with Xelik</h2>
+    </div>
+    <FeatureGrid features={features} cols={3} />
+  </Section>
+
+  <!-- Coach profiles -->
+  <Section bg="dark">
+    <div class="text-center mb-14 animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">The Team</p>
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">Meet the Lead Coaches</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div class="rounded-2xl border border-white/8 bg-surface/50 p-8 flex flex-col items-center text-center animate-on-scroll">
+        <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-gold/30 bg-charcoal mb-5 shrink-0">
+          <img src="/founder-noah.svg" alt="Noah McCashland, head coach at Xelik" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <h3 class="font-heading font-bold text-xl text-ink mb-1">Noah McCashland</h3>
+        <p class="text-gold text-sm font-medium mb-4">Co-Founder, Head of Coaching Technology</p>
+        <p class="text-ink-muted text-sm leading-7 mb-5">Noah brings a computer science background and years of athlete experience to every coaching system he builds. He built the Xelik tech stack specifically to remove friction from online coaching so coaches can spend less time on admin and more time delivering results.</p>
+        <Button href="/about" variant="secondary" size="sm">Full Bio</Button>
+      </div>
+      <div class="rounded-2xl border border-white/8 bg-surface/50 p-8 flex flex-col items-center text-center animate-on-scroll delay-200">
+        <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-gold/30 bg-charcoal mb-5 shrink-0">
+          <img src="/founder-zaine.svg" alt="Zaine Gallagher, head nutrition coach at Xelik" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <h3 class="font-heading font-bold text-xl text-ink mb-1">Zaine Gallagher</h3>
+        <p class="text-gold text-sm font-medium mb-4">Co-Founder, Head of Coaching Methodology</p>
+        <p class="text-ink-muted text-sm leading-7 mb-5">Zaine built his coaching practice from in-person to online before co-founding Xelik. With a nutrition background from UNL and years of real client results, Zaine developed the coaching protocols every Xelik coach is trained on. His system produces consistent, replicable outcomes.</p>
+        <Button href="/about" variant="secondary" size="sm">Full Bio</Button>
+      </div>
+    </div>
+  </Section>
+
+  <!-- How to Join -->
+  <Section bg="surface">
+    <NumberedProcess
+      eyebrow="The Process"
+      heading="How to Join the Xelik Coach Network"
+      steps={steps}
+    />
+  </Section>
+
+  <!-- FAQ -->
+  <Section bg="dark">
+    <FAQAccordion
+      eyebrow="Coach FAQs"
+      heading="Questions from Coaches"
+      faqs={faqs}
+    />
+  </Section>
+
+  <!-- Application form -->
+  <Section bg="surface" id="apply">
+    <div class="text-center mb-10 animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">Apply Now</p>
+      <h2 class="font-heading font-bold text-3xl text-ink mb-4">Ready to Join the Team?</h2>
+      <p class="text-ink-muted text-base max-w-xl mx-auto">Fill out the form below and we will be in touch within 48 hours to schedule your coach onboarding call.</p>
+    </div>
+    <div class="max-w-xl mx-auto">
+      <GHLEmbed widgetId="SgE0jSbt1TnJkZcDTEu8" title="Apply to become an Xelik coach" minHeight="600px" />
+    </div>
+  </Section>
+
+  <CTABand
+    heading="Build the coaching business you have been working toward."
+    subhead="Mentorship, technology, and community. All in one platform."
+    primaryCta={{ label: 'Apply to Coach', href: '#apply' }}
+    secondaryCta={{ label: 'Read Our Story', href: '/about' }}
+    variant="gold"
+  />
+</Layout>

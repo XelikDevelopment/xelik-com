@@ -1,0 +1,26 @@
+---
+interface Props {
+  bg?: 'dark' | 'surface' | 'light' | 'gold';
+  class?: string;
+  id?: string;
+  narrow?: boolean;
+}
+
+const { bg = 'dark', class: className = '', id, narrow = false } = Astro.props;
+
+const backgrounds = {
+  dark: 'bg-charcoal',
+  surface: 'bg-surface',
+  light: 'bg-white text-charcoal',
+  gold: 'bg-gold text-charcoal',
+};
+---
+
+<section
+  id={id}
+  class={`py-section-sm md:py-section ${backgrounds[bg]} ${className}`}
+>
+  <div class={`mx-auto px-6 ${narrow ? 'max-w-3xl' : 'max-w-content'}`}>
+    <slot />
+  </div>
+</section>

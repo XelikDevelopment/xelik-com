@@ -1,0 +1,68 @@
+---
+import Layout from '../components/layout/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Section from '../components/ui/Section.astro';
+import PartnerCard from '../components/content/PartnerCard.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import BreadcrumbList from '../components/seo/BreadcrumbList.astro';
+---
+
+<Layout
+  title="Xelik Partners | Trusted Supplements and Products"
+  description="Xelik partners with trusted brands in nutrition and performance. Discover our recommended supplements and products for your fitness journey."
+>
+  <BreadcrumbList crumbs={[{ name: 'Home', href: '/' }, { name: 'Partners', href: '/partners' }]} />
+
+  <!-- Hero -->
+  <Hero eyebrow="Trusted Partners" minHeight="min-h-[50vh]">
+    <h1 class="font-heading font-extrabold text-4xl md:text-5xl text-ink mb-6 max-w-2xl mx-auto leading-tight">
+      Our <span class="text-gold">Partners</span>
+    </h1>
+    <p class="text-ink-muted text-lg max-w-xl mx-auto leading-8">
+      We partner with brands that align with our values: evidence-backed, high quality, and built for performance.
+    </p>
+  </Hero>
+
+  <!-- Partner cards -->
+  <Section bg="surface">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12 animate-on-scroll">
+        <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">Recommended Products</p>
+        <h2 class="font-heading font-bold text-3xl text-ink">Brands We Trust</h2>
+        <p class="text-ink-muted text-sm mt-4 max-w-md mx-auto">
+          Every brand below is something we use personally and recommend to our clients. We do not promote what we do not believe in.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <PartnerCard
+          name="Elite Nutrition Omaha"
+          category="Supplements"
+          description="Elite Nutrition Omaha carries a full line of high-quality sports nutrition products including protein powders, pre-workouts, creatine, and recovery supplements. Every product we recommend from Elite Nutrition is third-party tested and used by Xelik coaches themselves. Local Omaha roots, national quality standards."
+          href="https://elitenutritionomaha.com/xelik"
+        />
+
+        <PartnerCard
+          name="VIVE Meds"
+          category="Peptides"
+          description="VIVE Meds is a trusted source for performance peptides including semaglutide, retatrutide, BPC-157, and tirzepatide. For clients pursuing medically supervised weight management or enhanced recovery, VIVE provides pharmaceutical-grade compounds with transparent sourcing. Use code NOAH18 for a referral discount."
+          href="https://vivepeptides.com/?ref=NOAH18"
+        />
+      </div>
+
+      <div class="mt-10 p-5 rounded-xl border border-white/8 bg-charcoal animate-on-scroll">
+        <p class="text-ink-muted text-xs leading-6 text-center">
+          Affiliate links support Xelik. We only partner with products we personally use and recommend. VIVE Meds peptides are not FDA-approved for all uses. Consult a licensed healthcare provider before use.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <CTABand
+    heading="Questions about our partners?"
+    subhead="Reach out to support@xelik.com or ask your Xelik coach directly."
+    primaryCta={{ label: 'Contact Us', href: 'mailto:support@xelik.com' }}
+    secondaryCta={{ label: 'Find a Coach', href: '/clients' }}
+    variant="gold"
+  />
+</Layout>

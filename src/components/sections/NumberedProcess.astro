@@ -1,0 +1,45 @@
+---
+interface Step {
+  title: string;
+  body: string;
+}
+
+interface Props {
+  steps: Step[];
+  eyebrow?: string;
+  heading?: string;
+}
+
+const { steps, eyebrow, heading } = Astro.props;
+---
+
+<div>
+  {(eyebrow || heading) && (
+    <div class="text-center mb-14 animate-on-scroll">
+      {eyebrow && <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">{eyebrow}</p>}
+      {heading && <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">{heading}</h2>}
+    </div>
+  )}
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+    {steps.map(({ title, body }, i) => {
+      const num = String(i + 1).padStart(2, '0');
+      const delay = i * 150;
+      return (
+        <div class={`relative animate-on-scroll delay-${delay}`}>
+          {/* Connector line (desktop) */}
+          {i < steps.length - 1 && (
+            <div class="hidden md:block absolute top-8 left-1/2 w-full h-px bg-gradient-to-r from-gold/30 to-transparent" aria-hidden="true" />
+          )}
+          <div class="relative">
+            <div class="w-16 h-16 rounded-full border-2 border-gold/30 bg-gold/5 flex items-center justify-center mb-6">
+              <span class="font-heading font-bold text-2xl text-gold">{num}</span>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-ink mb-3">{title}</h3>
+            <p class="text-ink-muted text-sm leading-7">{body}</p>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>

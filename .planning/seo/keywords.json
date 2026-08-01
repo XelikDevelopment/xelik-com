@@ -1,0 +1,62 @@
+{
+  "status": "complete",
+  "lockedDate": "2026-07-31",
+  "source": "DataForSEO Google Ads API (refreshed 2026-07-31 after credit deposit)",
+  "notes": "Volume data from Google Ads US. Blanks = no Ads data (under 10/mo or not tracked); still viable for organic blog targeting.",
+  "bigFinding": "online fitness coaching at 8,100/mo with competition index 16 (LOW) is unusually favorable. Most keywords at this volume are HIGH competition. This is the primary target and the bar is achievable with a well-built E-E-A-T site.",
+  "primaryTargets": [
+    "online fitness coaching",
+    "online personal trainer",
+    "online personal training",
+    "fitness coach online",
+    "become an online fitness coach"
+  ],
+  "pillars": {
+    "transactional": [
+      { "keyword": "online fitness coaching", "intent": "sign up", "page": "Home", "priority": 1, "volume": 8100, "competition": "LOW", "competitionIndex": 16, "cpc": 10.14 },
+      { "keyword": "fitness coach online", "intent": "sign up", "page": "Home", "priority": 1, "volume": 8100, "competition": "LOW", "competitionIndex": 16, "cpc": 10.14, "note": "Same cluster as online fitness coaching — Google treats identically" },
+      { "keyword": "online personal trainer", "intent": "hire", "page": "Clients", "priority": 1, "volume": 6600, "competition": "MEDIUM", "competitionIndex": 43, "cpc": 11.81 },
+      { "keyword": "online personal training", "intent": "hire", "page": "Clients", "priority": 1, "volume": 6600, "competition": "MEDIUM", "competitionIndex": 43, "cpc": 11.81 },
+      { "keyword": "online nutrition coaching", "intent": "hire", "page": "Clients", "priority": 2, "volume": 720, "competition": "MEDIUM", "competitionIndex": 44, "cpc": 16.25 },
+      { "keyword": "virtual personal trainer", "intent": "hire", "page": "Clients", "priority": 3, "volume": 1000, "competition": "HIGH", "competitionIndex": 67, "cpc": 14.92, "note": "Decent volume but HIGH competition index 67 — de-prioritize, do not build pages around it" },
+      { "keyword": "online strength coach", "intent": "hire", "page": "Clients", "priority": 3, "volume": 140, "competition": "LOW", "competitionIndex": 20 },
+      { "keyword": "performance coaching online", "intent": "hire", "page": "Clients", "priority": 4, "volume": 10, "competition": "HIGH", "competitionIndex": 86, "note": "Drop — 10/mo, HIGH competition 86, not worth targeting" }
+    ],
+    "commercialInvestigation": [
+      { "keyword": "best online personal trainer", "intent": "compare", "page": "Home", "priority": 2, "volume": 210, "competition": "MEDIUM", "competitionIndex": 59, "cpc": 7.55 },
+      { "keyword": "online personal trainer cost", "intent": "price check", "page": "Clients", "priority": 2, "volume": 210, "competition": "LOW", "competitionIndex": 21, "cpc": 4.48 },
+      { "keyword": "is online personal training worth it", "intent": "justify", "page": "Blog", "priority": 3, "volume": 20, "competition": "LOW", "competitionIndex": 4 },
+      { "keyword": "online fitness coach review", "intent": "validation", "page": "Clients", "priority": 4, "volume": null, "note": "No Ads data — low monthly searches, but worth a blog FAQ answer" },
+      { "keyword": "online vs in person personal trainer", "intent": "compare", "page": "Blog", "priority": 4, "volume": null, "note": "No Ads data — still a valid blog topic for organic" }
+    ],
+    "coachSide": [
+      { "keyword": "become an online fitness coach", "intent": "career", "page": "Coaches", "priority": 1, "volume": 20, "competition": "HIGH", "competitionIndex": 68, "cpc": 26.60, "note": "Low volume but $26.60 CPC = extremely high commercial intent. People searching this are building businesses. The /coaches page targets this." },
+      { "keyword": "how to start online personal training", "intent": "career", "page": "Blog", "priority": 2, "volume": 30, "competition": "HIGH", "competitionIndex": 76, "cpc": 37.28, "note": "CPC $37.28 = highest commercial value per click in the entire keyword set. Blog post seed post #3." },
+      { "keyword": "fitness coaching software", "intent": "tool", "page": "Coaches", "priority": 2, "volume": 70, "competition": "LOW", "competitionIndex": 3, "note": "LOW competition index 3 — easy win. Add a paragraph on technology on the /coaches page." },
+      { "keyword": "online coaching platform for trainers", "intent": "tool", "page": "Coaches", "priority": 3, "volume": null, "note": "No Ads data — still valid for H2 text on /coaches page" },
+      { "keyword": "best platform for online coaches", "intent": "tool", "page": "Coaches", "priority": 3, "volume": null, "note": "No Ads data — use naturally in copy" }
+    ],
+    "informational": [
+      { "keyword": "benefits of online personal training", "intent": "learn", "page": "Blog", "priority": 1, "volume": 50, "competition": "LOW" },
+      { "keyword": "what does a fitness coach do", "intent": "learn", "page": "Blog", "priority": 1, "volume": 40, "competition": "LOW", "competitionIndex": 12 },
+      { "keyword": "how online fitness coaching works", "intent": "learn", "page": "Blog", "priority": 2, "volume": 10, "note": "Very low volume but exact match FAQ content — include as FAQ on Home and a blog post" },
+      { "keyword": "how to find an online fitness coach", "intent": "learn", "page": "Blog", "priority": 2, "volume": 10, "competition": "MEDIUM", "competitionIndex": 61, "cpc": 7.72 },
+      { "keyword": "how to choose a personal trainer online", "intent": "learn", "page": "Blog", "priority": 3, "volume": null },
+      { "keyword": "online fitness coaching for beginners", "intent": "learn", "page": "Blog", "priority": 3, "volume": null },
+      { "keyword": "fitness coaching for athletes", "intent": "learn", "page": "Blog", "priority": 3, "volume": null }
+    ],
+    "localScottsdale": [
+      { "keyword": "personal trainer scottsdale", "intent": "local hire", "page": "Home", "priority": 1, "volume": 320, "competition": "HIGH", "competitionIndex": 81, "cpc": 9.17, "note": "Best local volume. HIGH competition because in-person trainers dominate. Win via LocalBusiness schema + GBP, not page content." },
+      { "keyword": "personal training scottsdale az", "intent": "local hire", "page": "Clients", "priority": 2, "volume": 210, "competition": "HIGH", "competitionIndex": 74, "cpc": 8.67 },
+      { "keyword": "fitness coach scottsdale", "intent": "local hire", "page": "Home", "priority": 3, "volume": 10 },
+      { "keyword": "online trainer scottsdale az", "intent": "local hire", "page": "Home", "priority": 4, "volume": null, "note": "No volume data — but include in footer NAP and schema" }
+    ]
+  },
+  "strategyUpdates": [
+    "DROP: performance coaching online (10/mo, HIGH competition 86, no viable path)",
+    "DE-PRIORITIZE: virtual personal trainer (1,000/mo volume is decent but HIGH competition 67 — do not build pages targeting this directly; let it pick up naturally via related content)",
+    "PROMOTE: fitness coaching software (70/mo, competition index 3 = easiest win in the set — add technology paragraph to /coaches page to pick this up)",
+    "CONFIRM: The /coaches page should lean harder on technology + mentorship story, not just coach profiles. The Trainerize mention in copy naturally captures 'fitness coaching software' queries.",
+    "LOCAL SEO NOTE: Scottsdale local terms are HIGH competition because in-person trainers dominate local pack. Xelik wins locally via LocalBusiness schema, GBP completeness, and NAP consistency — not by building dedicated local landing pages. The volume (320/mo) is worth having but not worth a separate strategy."
+  ]
+}

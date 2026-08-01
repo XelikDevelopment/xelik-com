@@ -1,0 +1,67 @@
+---
+import Badge from '../ui/Badge.astro';
+
+interface Props {
+  title: string;
+  slug: string;
+  date: string;
+  excerpt: string;
+  category?: string;
+  thumbnail?: string;
+  featured?: boolean;
+}
+
+const {
+  title,
+  slug,
+  date,
+  excerpt,
+  category = 'Coaching',
+  thumbnail,
+  featured = false,
+} = Astro.props;
+
+const formattedDate = new Date(date).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article class={`rounded-2xl border border-white/8 bg-surface/50 overflow-hidden flex flex-col transition-all duration-200 hover:border-gold/30 hover:shadow-xl hover:-translate-y-0.5 animate-on-scroll ${featured ? 'md:col-span-3' : ''}`}>
+  {thumbnail && (
+    <div class={`overflow-hidden bg-charcoal ${featured ? 'h-64 md:h-80' : 'h-48'}`}>
+      <img
+        src={thumbnail}
+        alt={title}
+        class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-300"
+        loading="lazy"
+      />
+    </div>
+  )}
+  {!thumbnail && (
+    <div class={`bg-gradient-to-br from-gold/10 to-transparent border-b border-white/5 flex items-center justify-center ${featured ? 'h-48' : 'h-36'}`}>
+      <span class="text-4xl opacity-30">XE</span>
+    </div>
+  )}
+
+  <div class="p-6 flex flex-col flex-1">
+    <div class="flex items-center gap-3 mb-4">
+      <Badge>{category}</Badge>
+      <time datetime={date} class="text-ink-muted text-xs">{formattedDate}</time>
+    </div>
+    <h3 class={`font-heading font-bold text-ink mb-3 leading-snug ${featured ? 'text-2xl' : 'text-lg'}`}>
+      <a href={`/blog/${slug}`} class="hover:text-gold transition-colors">{title}</a>
+    </h3>
+    <p class="text-ink-muted text-sm leading-7 flex-1 mb-5">{excerpt}</p>
+    <a
+      href={`/blog/${slug}`}
+      class="inline-flex items-center gap-2 text-gold text-sm font-heading font-bold hover:gap-3 transition-all duration-150"
+    >
+      Read More
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </a>
+  </div>
+</article>

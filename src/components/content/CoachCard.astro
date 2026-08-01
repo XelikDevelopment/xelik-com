@@ -1,0 +1,36 @@
+---
+import Button from '../ui/Button.astro';
+
+interface Props {
+  name: string;
+  title: string;
+  bio: string;
+  portrait: string;
+  specialty?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+}
+
+const {
+  name,
+  title,
+  bio,
+  portrait,
+  specialty,
+  ctaHref = '/coaches',
+  ctaLabel = 'Learn More',
+} = Astro.props;
+---
+
+<div class="rounded-2xl border border-white/8 bg-surface/50 p-8 flex flex-col items-center text-center animate-on-scroll">
+  <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-gold/30 bg-charcoal mb-6 shrink-0">
+    <img src={portrait} alt={`Portrait of ${name}`} class="w-full h-full object-cover" loading="lazy" />
+  </div>
+  <h3 class="font-heading font-bold text-xl text-ink mb-1">{name}</h3>
+  <p class="text-gold text-sm font-medium mb-1">{title}</p>
+  {specialty && <p class="text-ink-muted text-xs mb-4 uppercase tracking-wider">{specialty}</p>}
+  <p class="text-ink-muted text-sm leading-7 mb-6">{bio}</p>
+  <Button href={ctaHref} variant="secondary" size="sm">
+    {ctaLabel}
+  </Button>
+</div>

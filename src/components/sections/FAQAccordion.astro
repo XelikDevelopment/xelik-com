@@ -1,0 +1,43 @@
+---
+interface FAQ {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  faqs: FAQ[];
+  eyebrow?: string;
+  heading?: string;
+}
+
+const { faqs, eyebrow, heading } = Astro.props;
+---
+
+<div>
+  {(eyebrow || heading) && (
+    <div class="text-center mb-12 animate-on-scroll">
+      {eyebrow && <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">{eyebrow}</p>}
+      {heading && <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">{heading}</h2>}
+    </div>
+  )}
+
+  <div class="max-w-3xl mx-auto space-y-3">
+    {faqs.map(({ question, answer }, i) => (
+      <details class="group rounded-xl border border-white/8 bg-surface/50 animate-on-scroll" style={`transition-delay: ${i * 60}ms`}>
+        <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none select-none">
+          <span class="font-heading font-bold text-sm md:text-base text-ink group-open:text-gold transition-colors">
+            {question}
+          </span>
+          <span class="shrink-0 w-6 h-6 rounded-full border border-white/10 group-open:border-gold flex items-center justify-center text-ink-muted group-open:text-gold transition-colors">
+            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-open:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+            </svg>
+          </span>
+        </summary>
+        <div class="px-6 pb-6">
+          <p class="text-ink-muted text-sm leading-7">{answer}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</div>

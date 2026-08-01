@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "lockedDate": "2026-07-31",
+  "competitors": [
+    {
+      "domain": "future.co",
+      "name": "Future",
+      "positioning": "1-on-1 personal training reimagined. App-based. Expert coach with accountability check-ins.",
+      "pricing": "$50 first month then $199/month",
+      "differentiator": "App-first experience, celebrity trainer access",
+      "weaknesses": "Expensive, no community, no marketplace (closed coach roster), no dual-sided platform",
+      "keywords": ["online personal training", "personal training app", "virtual personal trainer"],
+      "xelikAngle": "Xelik offers community + mentorship that Future does not. Xelik is also a marketplace where coaches grow their own business, not a closed platform."
+    },
+    {
+      "domain": "trainwithkickoff.com",
+      "name": "Kickoff",
+      "positioning": "Insurance-covered personal training + nutrition. $0 out-of-pocket for eligible Americans.",
+      "pricing": "$0 (insurance) or $250/month",
+      "differentiator": "Insurance billing, Registered Dietitian-Trainers",
+      "weaknesses": "Mass market, no performance/athlete angle, not Scottsdale-local, no coach community",
+      "keywords": ["online personal trainer", "affordable personal trainer", "insurance covered personal training"],
+      "xelikAngle": "Different market. Kickoff is healthcare-adjacent. Xelik is performance and lifestyle. No direct overlap on positioning."
+    },
+    {
+      "domain": "trainerize.me",
+      "name": "Trainerize",
+      "positioning": "Coach software platform (B2B). Not a client-facing marketplace.",
+      "pricing": "B2B SaaS tiers",
+      "differentiator": "Established coach software with 100k+ coaches",
+      "weaknesses": "Not a consumer brand, no community marketplace, tool not platform",
+      "keywords": ["personal trainer software", "online coaching platform", "fitness app for trainers"],
+      "xelikAngle": "Xelik uses Trainerize as a tool internally. On the coach-side page, Xelik differentiates by offering mentorship + community on top of the technology layer."
+    }
+  ],
+  "opportunityGap": "No top competitor owns the 'coach + client marketplace with mentorship community' angle. Future is client-only, app-only. Kickoff is insurance-niche. Trainerize is pure B2B tool. Xelik's dual-sided platform (coaches grow here, clients find coaches here) is genuinely unclaimed SEO territory."
+}

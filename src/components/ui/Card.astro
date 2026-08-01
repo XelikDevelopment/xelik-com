@@ -1,0 +1,11 @@
+---
+interface Props {
+  class?: string;
+  hoverable?: boolean;
+}
+const { class: className = '', hoverable = false } = Astro.props;
+---
+
+<div class={`rounded-xl border border-white/8 bg-surface/50 p-6 ${hoverable ? 'transition-all duration-200 hover:border-gold/30 hover:shadow-lg hover:-translate-y-0.5' : ''} ${className}`}>
+  <slot />
+</div>

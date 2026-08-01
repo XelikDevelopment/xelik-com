@@ -1,0 +1,161 @@
+---
+import Layout from '../components/layout/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Section from '../components/ui/Section.astro';
+import Button from '../components/ui/Button.astro';
+import ValueCards from '../components/sections/ValueCards.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import BreadcrumbList from '../components/seo/BreadcrumbList.astro';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Xelik',
+  url: 'https://xelik.com',
+  logo: 'https://xelik.com/xe-white-605x512.png',
+  foundingDate: '2023',
+  founders: [
+    { '@type': 'Person', name: 'Noah McCashland', sameAs: 'https://xelik.com/about' },
+    { '@type': 'Person', name: 'Zaine Gallagher', sameAs: 'https://xelik.com/about' },
+  ],
+  sameAs: [
+    'https://x.com/xelik',
+    'https://instagram.com/xelik',
+    'https://tiktok.com/@xelik',
+  ],
+};
+
+const noahSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Noah McCashland',
+  jobTitle: 'Co-Founder, Xelik',
+  worksFor: { '@type': 'Organization', name: 'Xelik', url: 'https://xelik.com' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Nebraska-Lincoln' },
+};
+
+const zaineSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Zaine Gallagher',
+  jobTitle: 'Co-Founder, Xelik',
+  worksFor: { '@type': 'Organization', name: 'Xelik', url: 'https://xelik.com' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Nebraska-Lincoln' },
+};
+
+const values = [
+  {
+    icon: '♾',
+    title: 'Longevity',
+    body: 'Every program we write is designed for the long game. We think in years, not months. The habits and systems we build with you are meant to keep you healthy and performing well past your time with us.',
+  },
+  {
+    icon: '🤝',
+    title: 'Integrity',
+    body: 'We do not cut corners with programming and we do not tell you what you want to hear. Honest feedback, accurate progress tracking, and transparent communication are non-negotiable at Xelik.',
+  },
+  {
+    icon: '🌱',
+    title: 'Sustainability',
+    body: 'Crash diets, extreme deficits, and 6-day training splits fail the majority of people. Xelik coaches build sustainable habits that compound over time, so results stay with you long after the program ends.',
+  },
+];
+---
+
+<Layout
+  title="We Are XE | The Story Behind Xelik Fitness Coaching"
+  description="Xelik was founded by athletes and coaches who lived the journey. Learn about our mission, founders, and the values that drive everything we build."
+>
+  <JsonLd schema={orgSchema} />
+  <JsonLd schema={noahSchema} />
+  <JsonLd schema={zaineSchema} />
+  <BreadcrumbList crumbs={[{ name: 'Home', href: '/' }, { name: 'About', href: '/about' }]} />
+
+  <!-- Hero -->
+  <Hero eyebrow="Our Story">
+    <h1 class="font-heading font-extrabold text-4xl md:text-6xl text-ink mb-6 max-w-2xl mx-auto leading-tight">
+      We Are <span class="text-gold">XE</span>
+    </h1>
+    <p class="text-ink-muted text-lg md:text-xl max-w-2xl mx-auto leading-8">
+      Xelik was built by athletes and coaches who understood the gap between wanting results and having a real system to get them. We built the bridge.
+    </p>
+  </Hero>
+
+  <!-- Mission -->
+  <Section bg="surface">
+    <div class="max-w-3xl mx-auto text-center animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-4">Our Mission</p>
+      <h2 class="font-heading font-bold text-3xl text-ink mb-6">Built at the Intersection of Fitness and Technology</h2>
+      <p class="text-ink-muted text-base leading-8">
+        Xelik exists to optimize client success in reaching health and performance goals through sustainable partnerships. We aim to build every coaching relationship on three pillars: a program built specifically for you, a coach who is invested in your outcome, and a platform that keeps both sides accountable. The mission is not short-term transformation. It is the infrastructure for lifelong performance.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Founders -->
+  <Section bg="dark">
+    <div class="text-center mb-14 animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">The Founders</p>
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">Built by Coaches Who Lived It</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <!-- Noah -->
+      <div class="rounded-2xl border border-white/8 bg-surface/50 p-8 flex flex-col items-center text-center animate-on-scroll">
+        <div class="w-36 h-36 rounded-full overflow-hidden border-2 border-gold/30 bg-charcoal mb-6 shrink-0">
+          <img src="/founder-noah.svg" alt="Noah McCashland, Co-Founder of Xelik" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-ink mb-1">Noah McCashland</h3>
+        <p class="text-gold text-sm font-medium mb-5">Co-Founder</p>
+        <p class="text-ink-muted text-sm leading-7">
+          Noah graduated from the University of Nebraska-Lincoln with a degree in Computer Science and was a collegiate athlete throughout his time there. After graduating, he pursued software development and quickly saw how inadequate the existing tools were for online coaches trying to scale their business. He built Xelik at the intersection of technology he understood and fitness he had lived inside for years. His role is the platform, the systems, and the coach experience, making sure Xelik is the most functional coaching tool any coach has ever touched.
+        </p>
+      </div>
+
+      <!-- Zaine -->
+      <div class="rounded-2xl border border-white/8 bg-surface/50 p-8 flex flex-col items-center text-center animate-on-scroll delay-200">
+        <div class="w-36 h-36 rounded-full overflow-hidden border-2 border-gold/30 bg-charcoal mb-6 shrink-0">
+          <img src="/founder-zaine.svg" alt="Zaine Gallagher, Co-Founder of Xelik" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <h3 class="font-heading font-bold text-2xl text-ink mb-1">Zaine Gallagher</h3>
+        <p class="text-gold text-sm font-medium mb-5">Co-Founder</p>
+        <p class="text-ink-muted text-sm leading-7">
+          Zaine studied nutrition at the University of Nebraska-Lincoln and built his coaching practice from the ground up, both in-person and online, before co-founding Xelik. He saw firsthand how talented coaches were wasting hours on admin, client communication, and program delivery when they should have been coaching. Zaine brings the client methodology and the coaching philosophy that makes Xelik's programs effective. Every protocol Xelik coaches use was developed or refined by Zaine from years of working with real clients getting real results.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Values -->
+  <Section bg="surface">
+    <ValueCards
+      eyebrow="What We Stand For"
+      heading="Our Core Values"
+      values={values}
+      bg="surface"
+    />
+  </Section>
+
+  <!-- Mission statement -->
+  <Section bg="dark" narrow>
+    <div class="text-center animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-4">The North Star</p>
+      <blockquote class="font-heading font-bold text-2xl md:text-3xl text-ink leading-snug mb-6">
+        "We aim to optimize client success in reaching health and performance goals through sustainable partnerships."
+      </blockquote>
+      <p class="text-ink-muted text-base leading-7">
+        That sentence drives every hire, every program, and every product decision we make. It is not a slogan. It is how we measure whether we are doing our job.
+      </p>
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <CTABand
+    heading="Ready to find your coach?"
+    subhead="Match with an Xelik coach today and start the work."
+    primaryCta={{ label: 'Find My Coach', href: '/clients' }}
+    secondaryCta={{ label: 'Apply to Coach', href: '/coaches' }}
+    variant="gold"
+  />
+</Layout>

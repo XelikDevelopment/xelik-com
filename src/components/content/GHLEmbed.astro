@@ -1,0 +1,26 @@
+---
+interface Props {
+  widgetId: string;
+  title?: string;
+  minHeight?: string;
+}
+
+const {
+  widgetId,
+  title = 'Xelik sign-up form',
+  minHeight = '500px',
+} = Astro.props;
+
+const src = `https://api.leadconnectorhq.com/widget/form/${widgetId}`;
+---
+
+<div class="w-full rounded-xl overflow-hidden border border-white/8 bg-surface/30">
+  <iframe
+    src={src}
+    title={title}
+    loading="lazy"
+    width="100%"
+    style={`min-height: ${minHeight}; border: none; display: block;`}
+    sandbox="allow-forms allow-popups allow-same-origin allow-scripts"
+  />
+</div>

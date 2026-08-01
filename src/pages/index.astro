@@ -1,0 +1,277 @@
+---
+import Layout from '../components/layout/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Section from '../components/ui/Section.astro';
+import Button from '../components/ui/Button.astro';
+import NumberedProcess from '../components/sections/NumberedProcess.astro';
+import TestimonialGrid from '../components/sections/TestimonialGrid.astro';
+import StatBar from '../components/sections/StatBar.astro';
+import ValueCards from '../components/sections/ValueCards.astro';
+import FAQAccordion from '../components/sections/FAQAccordion.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import GHLEmbed from '../components/content/GHLEmbed.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'LocalBusiness'],
+  name: 'Xelik',
+  url: 'https://xelik.com',
+  logo: 'https://xelik.com/xe-white-605x512.png',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '8555 E Raintree Dr',
+    addressLocality: 'Scottsdale',
+    addressRegion: 'AZ',
+    postalCode: '85251',
+    addressCountry: 'US',
+  },
+  telephone: '+1-402-665-4255',
+  email: 'support@xelik.com',
+  sameAs: [
+    'https://x.com/xelik',
+    'https://instagram.com/xelik',
+    'https://tiktok.com/@xelik',
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+1-402-665-4255',
+    contactType: 'customer service',
+    email: 'support@xelik.com',
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How does online fitness coaching work?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Online fitness coaching works by matching you with a certified coach who builds a personalized program for your goals. You train on your own schedule, check in regularly with your coach, and get ongoing support through the Xelik platform.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is Xelik right for me?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Xelik works for any fitness level from complete beginners to competitive athletes. Our coaches specialize in different populations, so we match you with the right fit for your goal and experience.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What makes Xelik different from other coaching platforms?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Xelik is built by coaches for coaches and clients. We combine mentorship, Trainerize-powered program delivery, and a real community, so coaches grow their business while clients get better results.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I get started?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Click Get Started, fill out our brief intake form, and we will schedule a free consultation to match you with the right Xelik coach for your goals.',
+      },
+    },
+  ],
+};
+
+const faqs = [
+  {
+    question: 'How does online fitness coaching work?',
+    answer: 'Online fitness coaching works by matching you with a certified coach who builds a personalized program for your goals. You train on your own schedule, check in regularly with your coach, and get ongoing support through the Xelik platform.',
+  },
+  {
+    question: 'Is Xelik right for me?',
+    answer: 'Xelik works for any fitness level from complete beginners to competitive athletes. Our coaches specialize in different populations, so we match you with the right fit for your goal and experience.',
+  },
+  {
+    question: 'What makes Xelik different from other coaching platforms?',
+    answer: 'Xelik is built by coaches for coaches and clients. We combine mentorship, Trainerize-powered program delivery, and a real community, so coaches grow their business while clients get better results.',
+  },
+  {
+    question: 'How do I get started?',
+    answer: 'Click Get Started, fill out our brief intake form, and we will schedule a free consultation to match you with the right Xelik coach for your goals.',
+  },
+];
+
+const twoSidedFeatures = [
+  {
+    icon: '🏋',
+    title: 'Find Your Coach',
+    body: 'Get matched with a certified coach who builds your personalized training and nutrition plan. Train on your schedule, check in weekly, and see real results.',
+  },
+  {
+    icon: '🎯',
+    title: 'Grow Your Coaching Business',
+    body: 'Xelik gives coaches the mentorship, technology stack, and community to build a thriving online coaching practice from day one.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Match with a Coach',
+    body: 'Tell us your goals and we pair you with the right Xelik coach for your fitness level, schedule, and lifestyle.',
+  },
+  {
+    title: 'Get Your Personalized Plan',
+    body: 'Your coach builds a customized training and nutrition program delivered through the Trainerize platform, built for you alone.',
+  },
+  {
+    title: 'Train and Level Up',
+    body: 'Follow your plan, check in with your coach weekly, and track real progress. Adjust as you grow.',
+  },
+];
+
+const testimonials = [
+  {
+    quote: 'Xelik changed my relationship with the gym. My coach understood exactly where I was starting from and built a program that actually fit my life.',
+    name: 'David R.',
+    result: '18 lbs lost in 12 weeks',
+    initials: 'DR',
+  },
+  {
+    quote: 'I tried three other coaches before Xelik. The difference is the level of detail in the programming and how available my coach is. I feel seen.',
+    name: 'Tyler M.',
+    result: 'First powerlifting meet at age 34',
+    initials: 'TM',
+  },
+  {
+    quote: 'As a busy dad I needed something flexible. Xelik gave me a coach who builds my week around my schedule, not the other way around.',
+    name: 'Isaias V.',
+    result: 'Down 25 lbs, up 40 lbs on squat',
+    initials: 'IV',
+  },
+];
+
+const values = [
+  {
+    icon: '♾',
+    title: 'Longevity',
+    body: 'We build programs that keep you healthy and performing for decades, not just the next 12 weeks. Sustainability is built into every plan we write.',
+  },
+  {
+    icon: '🤝',
+    title: 'Integrity',
+    body: 'We say what we mean and mean what we say. Honest programming, honest progress, honest feedback. No shortcuts, no shortcuts culture.',
+  },
+  {
+    icon: '🌱',
+    title: 'Sustainability',
+    body: 'Crash diets and brutal programs fail. We coach lifestyle habits that compound over time so results stay with you long after the program ends.',
+  },
+];
+
+const stats = [
+  { value: '500+', label: 'Clients coached' },
+  { value: '12+', label: 'Certified coaches' },
+  { value: '4.9', label: 'Average client rating' },
+  { value: '3 yrs', label: 'In operation' },
+];
+---
+
+<Layout
+  title="Online Fitness Coaching | Find or Become a Coach | Xelik"
+  description="Xelik connects coaches and clients through mentorship, technology, and community. Find your coach or grow your coaching business online."
+>
+  <JsonLd schema={orgSchema} />
+  <JsonLd schema={faqSchema} />
+
+  <!-- Hero -->
+  <Hero eyebrow="Online Fitness Coaching">
+    <h1 class="font-heading font-extrabold text-4xl md:text-6xl lg:text-7xl text-ink leading-tight mb-6 max-w-3xl mx-auto">
+      Empower Your<br />
+      <span class="text-gold">Best Self</span>
+    </h1>
+    <p class="text-ink-muted text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-8">
+      Whether you want to transform yourself or guide others, Xelik connects coaches and clients through mentorship, tools, and community.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4 mb-16">
+      <Button href="/clients" variant="primary" size="lg">Sign Up for Coaching</Button>
+      <Button href="/coaches" variant="secondary" size="lg">Become a Coach</Button>
+    </div>
+
+    <!-- Quick social proof -->
+    <div class="flex flex-wrap justify-center gap-8 text-sm text-ink-muted">
+      <span class="flex items-center gap-2">
+        <span class="text-gold">★★★★★</span> 4.9 avg client rating
+      </span>
+      <span>500+ clients coached</span>
+      <span>12+ certified coaches</span>
+    </div>
+  </Hero>
+
+  <!-- Stat bar -->
+  <StatBar stats={stats} />
+
+  <!-- Two-sided value prop -->
+  <Section bg="surface">
+    <div class="text-center mb-14 animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">One Platform. Two Paths.</p>
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">Built for Coaches and Clients</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="rounded-2xl border border-white/8 bg-charcoal p-8 animate-on-scroll">
+        <div class="w-12 h-12 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center mb-5 text-2xl">🏋</div>
+        <h3 class="font-heading font-bold text-xl text-ink mb-3">Find Your Coach</h3>
+        <p class="text-ink-muted text-sm leading-7 mb-6">Get matched with a certified coach who builds your personalized training and nutrition plan. Train on your schedule, check in weekly, and see real results that compound over time.</p>
+        <Button href="/clients" variant="primary" size="md">Start Your Journey</Button>
+      </div>
+      <div class="rounded-2xl border border-white/8 bg-charcoal p-8 animate-on-scroll delay-200">
+        <div class="w-12 h-12 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center mb-5 text-2xl">🎯</div>
+        <h3 class="font-heading font-bold text-xl text-ink mb-3">Grow Your Coaching Business</h3>
+        <p class="text-ink-muted text-sm leading-7 mb-6">Xelik gives coaches the mentorship, technology stack, and community to build a thriving online coaching practice. Stop guessing. Start scaling with systems that work.</p>
+        <Button href="/coaches" variant="secondary" size="md">Apply to Coach</Button>
+      </div>
+    </div>
+  </Section>
+
+  <!-- How it works -->
+  <Section bg="dark">
+    <NumberedProcess
+      eyebrow="The Process"
+      heading="How Xelik Works"
+      steps={steps}
+    />
+  </Section>
+
+  <!-- Testimonials -->
+  <Section bg="surface">
+    <TestimonialGrid
+      eyebrow="Real Results"
+      heading="What Our Clients Say"
+      testimonials={testimonials}
+    />
+  </Section>
+
+  <!-- Values -->
+  <Section bg="dark">
+    <ValueCards
+      eyebrow="What We Stand For"
+      heading="Our Values"
+      values={values}
+    />
+  </Section>
+
+  <!-- FAQ -->
+  <Section bg="surface">
+    <FAQAccordion
+      eyebrow="Common Questions"
+      heading="Everything You Need to Know"
+      faqs={faqs}
+    />
+  </Section>
+
+  <!-- Final CTA -->
+  <CTABand
+    heading="Ready to start your journey?"
+    subhead="Join hundreds of clients and coaches building better lives through Xelik."
+    primaryCta={{ label: 'Sign Up for Coaching', href: '/clients' }}
+    secondaryCta={{ label: 'Apply to Coach', href: '/coaches' }}
+    variant="gold"
+  />
+</Layout>

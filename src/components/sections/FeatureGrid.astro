@@ -1,0 +1,27 @@
+---
+interface Feature {
+  icon: string;
+  title: string;
+  body: string;
+}
+
+interface Props {
+  features: Feature[];
+  cols?: 2 | 3;
+}
+
+const { features, cols = 3 } = Astro.props;
+const gridCols = cols === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
+---
+
+<div class={`grid grid-cols-1 ${gridCols} gap-8`}>
+  {features.map(({ icon, title, body }, i) => (
+    <div class={`animate-on-scroll delay-${i * 100}`}>
+      <div class="w-12 h-12 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center mb-5 text-2xl">
+        {icon}
+      </div>
+      <h3 class="font-heading font-bold text-lg text-ink mb-3">{title}</h3>
+      <p class="text-ink-muted text-sm leading-7">{body}</p>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,39 @@
+---
+interface Props {
+  eyebrow?: string;
+  bgImage?: string;
+  minHeight?: string;
+  centered?: boolean;
+}
+
+const {
+  eyebrow,
+  bgImage,
+  minHeight = 'min-h-[85vh]',
+  centered = true,
+} = Astro.props;
+---
+
+<section
+  class={`relative flex items-center ${minHeight} overflow-hidden bg-charcoal`}
+  style={bgImage ? `background-image: url(${bgImage}); background-size: cover; background-position: center;` : ''}
+>
+  {bgImage && <div class="absolute inset-0 bg-charcoal/75" aria-hidden="true" />}
+
+  <!-- Geometric accent -->
+  <div class="absolute right-0 top-0 w-1/2 h-full pointer-events-none overflow-hidden" aria-hidden="true">
+    <svg viewBox="0 0 600 800" class="absolute right-0 top-0 h-full w-auto opacity-5" fill="none">
+      <polygon points="200,0 600,0 600,800 400,800" fill="#D3AF37" />
+      <polygon points="350,0 600,0 600,400" fill="#D3AF37" opacity="0.5" />
+    </svg>
+  </div>
+
+  <div class={`relative z-10 max-w-content mx-auto px-6 w-full ${centered ? 'text-center' : ''}`}>
+    {eyebrow && (
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-4">
+        {eyebrow}
+      </p>
+    )}
+    <slot />
+  </div>
+</section>
