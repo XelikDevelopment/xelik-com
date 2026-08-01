@@ -16,6 +16,7 @@ interface Partner {
 }
 
 const partners: Partner[] = [
+  // ── Official Partners ──────────────────────────────────────────────────────
   {
     name: 'Elite Nutrition',
     category: 'Supplements',
@@ -23,6 +24,7 @@ const partners: Partner[] = [
     description: 'Elite Nutrition carries a full line of high-quality sports nutrition products including protein powders, pre-workouts, creatine, and recovery supplements. Every product Xelik coaches recommend from Elite Nutrition is third-party tested. Local Omaha roots, national quality standards.',
     href: 'https://elitenutritionomaha.com/xelik',
     cta: 'Shop Elite Nutrition',
+    image: 'https://www.elitenutritionomaha.com/wp-content/uploads/2026/01/elite-nutrition-logo.webp',
   },
   {
     name: 'VIVE Meds',
@@ -33,19 +35,73 @@ const partners: Partner[] = [
     badge: 'Save 20% site-wide',
   },
   {
+    name: 'Parachew',
+    category: 'Energy Gummies',
+    badge: 'Official Partner',
+    description: 'Parachew is a fast-acting paraxanthine gummy designed to deliver clean focused energy without the crash or jitters. Unlike traditional caffeine, Parachew provides smoother stimulation, sharper mental clarity, and more sustained performance. Available in Strawberry Lemonade and Caramel Coffee.',
+    href: 'https://parachew.com',
+    cta: 'Shop Parachew',
+    image: 'https://parachew.com/cdn/shop/files/Parachew-Strawberry_Lemonade-Front.png?v=1779400659',
+  },
+  {
     name: 'Eight Sleep',
     category: 'Recovery',
     description: "Eight Sleep is a smart mattress that adjusts each side's temperature from 55 to 110 degrees, tracks heart rate and sleep quality, and optimizes recovery with personalized insights. Save $350 through our referral link.",
     href: 'https://refer.eight.sl/9czcgh3s',
     cta: 'Save $350',
     badge: 'Save $350',
+    image: 'https://res.cloudinary.com/eightsleep/image/upload/c_fill,g_auto,f_auto,dpr_1.0,h_1000,q_80/v1762291964/Pod5-Desktop_ca1n38.png',
   },
+
+  // ── Supplements and Health Foods ───────────────────────────────────────────
+  {
+    name: 'Crisp Power Protein Pretzels',
+    category: 'Protein Snacks',
+    description: 'Crisp Power Protein Pretzels pack 28g of plant-based protein and 10g of fiber into every 1.75oz bag. 100% vegan, baked (not fried), bursting with bold flavors like Cheddar, Everything, Flamin Crunch, and Cinnamon Crunch. High protein, low carb, no added sugar. Perfect for curbing cravings while hitting your macros.',
+    href: 'https://www.amazon.com/dp/B0CZT2QSVF',
+    cta: 'Order on Amazon',
+    image: 'https://m.media-amazon.com/images/I/51rvyFxq1YL.jpg',
+  },
+  {
+    name: 'ChUV and ChUZzz',
+    category: 'Tanning & Sleep',
+    description: 'ChUV is CAYO Nutraceuticals natural tanning gummy packed with astaxanthin, lycopene, biotin, and L-glutamine. Delivers a sun-kissed glow without UV exposure. ChUZzz is their melatonin-free sleep gummy formulated with botanicals including magnesium and apigenin to help you fall asleep and stay asleep without the grogginess.',
+    href: 'https://cayonutra.com/collections/all',
+    cta: 'Shop CAYO Nutra',
+    image: 'https://cayonutra.com/images/og-chuv-jar.jpg',
+  },
+  {
+    name: 'Ellekay Morning Skinny',
+    category: 'Digestive Health',
+    description: 'Morning Skinny by ellekay is a comprehensive digestive wellness supplement featuring Akkermansia muciniphila (a next-generation probiotic for metabolic health) combined with an eight-enzyme blend for optimal nutrient absorption. Reduces bloat within one hour. Free from gluten, dairy, and soy.',
+    href: 'https://myellekay.com/products/morning-skinny',
+    cta: 'Shop Morning Skinny',
+  },
+  {
+    name: 'Organifi Red Juice',
+    category: 'Superfoods',
+    description: 'Organifi Red Juice is an acai and cordyceps-infused superfood powder that reduces afternoon energy crashes and boosts digestion and immune function. Mix one scoop with 8 to 10 ounces of water. 30-day supply. No GMO, no gluten, no soy.',
+    href: 'https://www.amazon.com/dp/B074CR9L2X',
+    cta: 'Order on Amazon',
+    image: 'https://m.media-amazon.com/images/I/41UolSv+QZL._AC_.jpg',
+  },
+  {
+    name: 'LMNT Electrolytes',
+    category: 'Electrolytes',
+    description: 'LMNT is the zero-sugar electrolyte drink mix built for performance. Each stick pack delivers 1,000mg sodium, 200mg potassium, and 60mg magnesium with no artificial ingredients and no fillers. Essential for clients training hard, fasting, or in hot climates.',
+    href: 'https://drinklmnt.com',
+    cta: 'Shop LMNT',
+    image: 'https://res.cloudinary.com/drinklmnt/image/upload/f_auto,q_auto/v1759900501/lmnt-citrus-salt-30ct-box_ux0v3u.webp',
+  },
+
+  // ── Workout Equipment ──────────────────────────────────────────────────────
   {
     name: 'PIRIER Adjustable Dumbbell Set',
     category: 'Equipment',
     description: 'Adjustable Dumbbell Set 55LB Dumbbells Weight, 10-in-1 Weight Dumbbell with Anti-Slip Metal Handle and Bicep Supports for Comprehensive Full Body Strength Training. Perfect for home gym setups.',
     href: 'https://amzn.to/3KIz87S',
     cta: 'Order on Amazon',
+    image: 'https://m.media-amazon.com/images/I/71ijsNeaN-L._AC_SX679_.jpg',
   },
   {
     name: 'WikDay Resistance Bands',
@@ -53,6 +109,7 @@ const partners: Partner[] = [
     description: 'WikDay Resistance Bands, Pull Up Bands, Workout Bands for Exercise. Thick Heavy Resistance Band Set with Door Anchor, Elastic Bands for Body Stretching, Crossfit Training at Home and Gym. Works for men and women.',
     href: 'https://amzn.to/477qRSs',
     cta: 'Order on Amazon',
+    image: 'https://m.media-amazon.com/images/I/51lajXtes5L.jpg',
   },
   {
     name: 'BORNEW Foam Roller Set',
@@ -76,18 +133,12 @@ const partners: Partner[] = [
     cta: 'Order on Amazon',
   },
   {
-    name: 'Buzio Gallon Water Jug',
-    category: 'Hydration',
-    description: 'One Gallon Stainless Steel Insulated Water Bottle, 128 oz Water Metal Jug. Keeps cold for 48 hours. 3.58in Big Wide Mouth Leak Proof Flask with Carrying Sleeve. Staying hydrated is non-negotiable for performance.',
-    href: 'https://amzn.to/46LKfFD',
-    cta: 'Order on Amazon',
-  },
-  {
     name: 'YOLEO Adjustable Bench',
     category: 'Equipment',
     description: 'Adjustable Weight Bench for Full Body Workout. Foldable Bench Press Bench for Home Gym Strength Training. Incline Decline Flat Utility Workout Bench with Quick Folding and Fast Adjustment. Black finish.',
     href: 'https://amzn.to/4mZWHGz',
     cta: 'Order on Amazon',
+    image: 'https://m.media-amazon.com/images/I/81DTLBCik8L.jpg',
   },
   {
     name: 'Folding Power Rack',
@@ -97,17 +148,10 @@ const partners: Partner[] = [
     cta: 'Order on Amazon',
   },
   {
-    name: 'TOLOCO Massage Gun',
-    category: 'Recovery',
-    description: 'Deep Tissue Back Massage Gun for Athletes for Pain Relief. Percussion Massager with 10 Massage Heads and Silent Brushless Motor. Essential recovery tool used by Xelik coaches for post-training muscle work.',
-    href: 'https://amzn.to/4oiyyMA',
-    cta: 'Order on Amazon',
-  },
-  {
-    name: 'Redify Weighted Jump Rope',
-    category: 'Cardio',
-    description: 'Weighted Jump Rope for Workout Fitness (1LB). Tangle-Free Ball Bearing Rapid Speed Skipping Rope for MMA, Boxing, and Weight Loss. Aluminum Handle, Adjustable Length. Great for conditioning work.',
-    href: 'https://amzn.to/42zsOpe',
+    name: 'TRX GO Suspension Trainer',
+    category: 'Equipment',
+    description: 'Portable Suspension Trainer for Strength Training, Core Workouts, and Full-Body Fitness Anywhere. Compact Bodyweight Exercise Equipment for Home or Travel. Anchor it anywhere and get a full workout.',
+    href: 'https://amzn.to/3Wt4kdU',
     cta: 'Order on Amazon',
   },
   {
@@ -116,24 +160,67 @@ const partners: Partner[] = [
     description: 'Ab Roller Wheel for Abs Workout Equipment for Abdominal and Core Strength Training. Home Gym Exercise Wheels for Men and Women with Knee Pad Accessories. One of the most effective core tools for any program.',
     href: 'https://amzn.to/4q5hsTT',
     cta: 'Order on Amazon',
+    image: 'https://m.media-amazon.com/images/I/51yUZeuJQBL._SL500_.jpg',
   },
   {
-    name: 'Sperax Walking Treadmill',
-    category: 'Cardio',
-    description: 'Walking Treadmill Pad with APP, 3-in-1 Under Desk Treadmill with 400W Low Noise Motor and Remote Control. Portable Treadmill for Home or Office. Perfect for hitting daily step goals without leaving your home.',
-    href: 'https://www.amazon.com/dp/B0BTXDKSVG',
+    name: 'Handeful Grip Strength Tester',
+    category: 'Equipment',
+    description: 'Dynamometer Handgrip Measurer Meter, Handheld Strengthener Exerciser for Sports, School, and Home Use. Tracks up to 19 user profiles. Measures up to 198 lbs. Useful for tracking grip strength progression over time.',
+    href: 'https://www.amazon.com/dp/B0CN6C6XSQ',
     cta: 'Order on Amazon',
   },
   {
-    name: 'TRX GO Suspension Trainer',
-    category: 'Equipment',
-    description: 'Portable Suspension Trainer for Strength Training, Core Workouts, and Full-Body Fitness Anywhere. Compact Bodyweight Exercise Equipment for Home or Travel. Anchor it anywhere and get a full workout.',
-    href: 'https://amzn.to/3Wt4kdU',
+    name: 'TOLOCO Massage Gun',
+    category: 'Recovery',
+    description: 'Deep Tissue Back Massage Gun for Athletes for Pain Relief. Percussion Massager with 10 Massage Heads and Silent Brushless Motor. Essential recovery tool used by Xelik coaches for post-training muscle work.',
+    href: 'https://amzn.to/4oiyyMA',
+    cta: 'Order on Amazon',
+    image: 'https://m.media-amazon.com/images/I/71Teq5qbfZL._AC_SL1500_.jpg',
+  },
+  {
+    name: 'Redify Weighted Jump Rope',
+    category: 'Cardio',
+    description: 'Weighted Jump Rope for Workout Fitness (1LB). Tangle-Free Ball Bearing Rapid Speed Skipping Rope for MMA, Boxing, and Weight Loss. Aluminum Handle, Adjustable Length. Great for conditioning work.',
+    href: 'https://amzn.to/42zsOpe',
+    cta: 'Order on Amazon',
+    image: 'https://m.media-amazon.com/images/I/81TrPR55gML.jpg',
+  },
+  {
+    name: 'YPOO Incline Walking Pad',
+    category: 'Cardio',
+    description: 'Foldable Treadmill with Incline, Walking Pad with Handle Bar, 3 Level Incline, Portable Folding Treadmill for Home and Office. 300 Lb Capacity. Quiet desk treadmill with Remote Control and APP. Perfect for hitting daily step goals with incline options at home or under a standing desk.',
+    href: 'https://www.amazon.com/dp/B0F5PWFSX2',
+    cta: 'Order on Amazon',
+  },
+
+  // ── Lifestyle ──────────────────────────────────────────────────────────────
+  {
+    name: 'Buzio Gallon Water Jug',
+    category: 'Hydration',
+    description: 'One Gallon Stainless Steel Insulated Water Bottle, 128 oz Water Metal Jug. Keeps cold for 48 hours. 3.58in Big Wide Mouth Leak Proof Flask with Carrying Sleeve. Staying hydrated is non-negotiable for performance.',
+    href: 'https://amzn.to/46LKfFD',
+    cta: 'Order on Amazon',
+  },
+  {
+    name: 'Everlywell',
+    category: 'Lifestyle',
+    description: 'Everlywell is a digital health company offering at-home lab testing kits for wellness, hormones, thyroid, food sensitivities, STDs, heart health, and inflammation screenings. Collect a simple sample at home, mail it back prepaid, and receive clinician-reviewed digital results in days. Proactive health tracking without a doctor visit.',
+    href: 'https://www.everlywell.com',
+    cta: 'Get Tested',
+  },
+  {
+    name: 'Fradel Food Scale',
+    category: 'Lifestyle',
+    description: 'Fradel 0.1g Digital Kitchen Food Scale in Grams and Ounces, 11lb capacity. Essential for tracking macros, cooking, baking, and weight management. If you are not weighing your food, you are guessing. Stop guessing.',
+    href: 'https://www.amazon.com/dp/B0C67L5NX6',
     cta: 'Order on Amazon',
   },
 ];
 
-const officialPartnerNames = ['Elite Nutrition', 'VIVE Meds', 'Eight Sleep'];
+const officialPartnerNames = ['Elite Nutrition', 'VIVE Meds', 'Eight Sleep', 'Parachew'];
+const supplementCategories = ['Protein Snacks', 'Tanning & Sleep', 'Digestive Health', 'Superfoods', 'Electrolytes'];
+const equipmentCategories = ['Equipment', 'Recovery', 'Cardio', 'Content Creation'];
+const lifestyleCategories = ['Lifestyle', 'Hydration'];
 ---
 
 <Layout
@@ -153,15 +240,18 @@ const officialPartnerNames = ['Elite Nutrition', 'VIVE Meds', 'Eight Sleep'];
   </Hero>
 
   <Section bg="surface">
-    <!-- Official partners (top 3) -->
+    <!-- Official partners -->
     <div class="mb-14 animate-on-scroll" style="border-top: 2px solid rgba(204,28,28,0.4); padding-top: 20px;">
       <p class="font-heading font-bold text-gold text-xs uppercase tracking-widest mb-4">Official Partners</p>
       <h2 class="font-heading font-bold text-3xl text-ink">Brands We Stand Behind</h2>
       <p class="text-ink-muted text-sm mt-4 max-w-md">These are companies with a direct partnership with Xelik. Special pricing or referral codes apply.</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
       {partners.filter(p => officialPartnerNames.includes(p.name)).map((p, i) => (
         <div class="rounded-2xl border border-white/10 bg-charcoal p-8 flex flex-col animate-on-scroll" style={`transition-delay: ${i * 100}ms; border-top: 2px solid rgba(204,28,28,0.5);`}>
+          {p.image && (
+            <img src={p.image} alt={p.name} class="w-full h-20 object-contain rounded-lg mb-5 bg-surface/30 p-2" loading="lazy" />
+          )}
           {p.badge && (
             <span class="inline-block px-3 py-1 rounded-full text-xs font-heading font-bold bg-gold/10 text-gold mb-5" style="width: fit-content">{p.badge}</span>
           )}
@@ -175,16 +265,20 @@ const officialPartnerNames = ['Elite Nutrition', 'VIVE Meds', 'Eight Sleep'];
       ))}
     </div>
 
-    <!-- Equipment grid -->
-    <div class="mb-14 animate-on-scroll" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 32px; margin-top: 20px;">
-      <p class="font-heading font-bold text-gold text-xs uppercase tracking-widest mb-4">Equipment</p>
-      <h2 class="font-heading font-bold text-2xl text-ink mb-2">Home Gym Essentials</h2>
-      <p class="text-ink-muted text-sm max-w-md">Amazon affiliate links. Xelik earns a small commission at no extra cost to you.</p>
+    <!-- Supplements and Health Foods -->
+    <div class="mb-10 animate-on-scroll" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 32px; margin-top: 20px;">
+      <p class="font-heading font-bold text-gold text-xs uppercase tracking-widest mb-4">Supplements and Health Foods</p>
+      <h2 class="font-heading font-bold text-2xl text-ink mb-2">Nutrition We Recommend</h2>
+      <p class="text-ink-muted text-sm max-w-md">Brands and products Xelik coaches recommend for performance, recovery, and body composition.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-      {partners.filter(p => p.category === 'Equipment').map((p, i) => (
+      {partners.filter(p => supplementCategories.includes(p.category)).map((p, i) => (
         <div class="rounded-xl border border-white/8 bg-surface/40 p-6 flex flex-col animate-on-scroll" style={`transition-delay: ${i * 80}ms`}>
-          <h3 class="font-heading font-bold text-base text-ink mb-2">{p.name}</h3>
+          {p.image && (
+            <img src={p.image} alt={p.name} class="w-full h-40 object-contain rounded-lg mb-4 bg-surface/50 p-3" loading="lazy" />
+          )}
+          <h3 class="font-heading font-bold text-base text-ink mb-1">{p.name}</h3>
+          <p class="text-gold text-xs uppercase tracking-wider font-heading font-bold mb-3">{p.category}</p>
           <p class="text-ink-muted text-xs leading-6 flex-1 mb-4">{p.description}</p>
           <a href={p.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-gold text-sm font-heading font-bold hover:text-gold-light transition-colors">
             {p.cta}
@@ -194,14 +288,41 @@ const officialPartnerNames = ['Elite Nutrition', 'VIVE Meds', 'Eight Sleep'];
       ))}
     </div>
 
-    <!-- Recovery and Cardio grid -->
+    <!-- Workout Equipment -->
     <div class="mb-10 animate-on-scroll" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 32px; margin-top: 20px;">
-      <p class="font-heading font-bold text-gold text-xs uppercase tracking-widest mb-4">Recovery and Cardio</p>
-      <h2 class="font-heading font-bold text-2xl text-ink">Recovery Tools and Cardio</h2>
+      <p class="font-heading font-bold text-gold text-xs uppercase tracking-widest mb-4">Workout Equipment</p>
+      <h2 class="font-heading font-bold text-2xl text-ink mb-2">Home Gym Essentials</h2>
+      <p class="text-ink-muted text-sm max-w-md">Amazon affiliate links. Xelik earns a small commission at no extra cost to you.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      {partners.filter(p => equipmentCategories.includes(p.category) && !officialPartnerNames.includes(p.name)).map((p, i) => (
+        <div class="rounded-xl border border-white/8 bg-surface/40 p-6 flex flex-col animate-on-scroll" style={`transition-delay: ${i * 80}ms`}>
+          {p.image && (
+            <img src={p.image} alt={p.name} class="w-full h-40 object-contain rounded-lg mb-4 bg-surface/50 p-3" loading="lazy" />
+          )}
+          <h3 class="font-heading font-bold text-base text-ink mb-1">{p.name}</h3>
+          <p class="text-gold text-xs uppercase tracking-wider font-heading font-bold mb-3">{p.category}</p>
+          <p class="text-ink-muted text-xs leading-6 flex-1 mb-4">{p.description}</p>
+          <a href={p.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-gold text-sm font-heading font-bold hover:text-gold-light transition-colors">
+            {p.cta}
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <!-- Lifestyle -->
+    <div class="mb-10 animate-on-scroll" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 32px; margin-top: 20px;">
+      <p class="font-heading font-bold text-gold text-xs uppercase tracking-widest mb-4">Lifestyle</p>
+      <h2 class="font-heading font-bold text-2xl text-ink">Health and Daily Life</h2>
+      <p class="text-ink-muted text-sm mt-3 max-w-md">Tools and services that support a healthier, more intentional life outside the gym.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-      {partners.filter(p => ['Recovery', 'Cardio', 'Hydration', 'Content Creation'].includes(p.category) && !officialPartnerNames.includes(p.name)).map((p, i) => (
+      {partners.filter(p => lifestyleCategories.includes(p.category)).map((p, i) => (
         <div class="rounded-xl border border-white/8 bg-surface/40 p-6 flex flex-col animate-on-scroll" style={`transition-delay: ${i * 80}ms`}>
+          {p.image && (
+            <img src={p.image} alt={p.name} class="w-full h-40 object-contain rounded-lg mb-4 bg-surface/50 p-3" loading="lazy" />
+          )}
           <h3 class="font-heading font-bold text-base text-ink mb-1">{p.name}</h3>
           <p class="text-gold text-xs uppercase tracking-wider font-heading font-bold mb-3">{p.category}</p>
           <p class="text-ink-muted text-xs leading-6 flex-1 mb-4">{p.description}</p>
