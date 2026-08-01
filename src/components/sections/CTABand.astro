@@ -20,22 +20,30 @@ const {
 const bg = variant === 'gold' ? 'bg-gold' : 'bg-surface';
 const textMain = variant === 'gold' ? 'text-white' : 'text-ink';
 const textSub = variant === 'gold' ? 'text-white/80' : 'text-ink-muted';
-const primaryVariant = variant === 'gold' ? 'ghost' : 'primary';
 ---
 
 <section class={`py-20 ${bg}`}>
   <div class="max-w-content mx-auto px-6 text-center animate-on-scroll">
     <h2 class={`font-heading font-bold text-3xl md:text-4xl ${textMain} mb-4`}>{heading}</h2>
     {subhead && <p class={`${textSub} text-base md:text-lg mb-10 max-w-xl mx-auto`}>{subhead}</p>}
-    <div class="flex flex-wrap justify-center gap-4">
-      <Button href={primaryCta.href} variant={primaryVariant} size="lg">
-        {primaryCta.label}
-      </Button>
-      {secondaryCta && (
-        <Button href={secondaryCta.href} variant="ghost" size="lg">
-          {secondaryCta.label}
-        </Button>
-      )}
-    </div>
+    {variant === 'gold' ? (
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href={primaryCta.href} class="inline-flex items-center justify-center font-heading font-bold rounded px-8 py-4 text-base bg-white text-charcoal hover:bg-white/90 active:scale-95 transition-all duration-150">
+          {primaryCta.label}
+        </a>
+        {secondaryCta && (
+          <a href={secondaryCta.href} class="inline-flex items-center justify-center font-heading font-bold rounded px-8 py-4 text-base border-2 border-white/70 text-white hover:bg-white/10 active:scale-95 transition-all duration-150">
+            {secondaryCta.label}
+          </a>
+        )}
+      </div>
+    ) : (
+      <div class="flex flex-wrap justify-center gap-4">
+        <Button href={primaryCta.href} variant="primary" size="lg">{primaryCta.label}</Button>
+        {secondaryCta && (
+          <Button href={secondaryCta.href} variant="secondary" size="lg">{secondaryCta.label}</Button>
+        )}
+      </div>
+    )}
   </div>
 </section>
