@@ -54,12 +54,13 @@ const categories = ['All', 'Coaching', 'Nutrition', 'Performance'];
   <!-- Blog grid -->
   <Section bg="surface">
     <!-- Category filter -->
-    <div class="flex flex-wrap gap-2 mb-12 animate-on-scroll">
+    <div class="flex flex-wrap gap-2 mb-12 animate-on-scroll" id="blog-filters">
       {categories.map((cat, i) => (
         <button
-          class={`px-4 py-2 rounded-full text-sm font-heading font-bold transition-colors duration-150 ${
+          data-category={cat}
+          class={`filter-btn px-4 py-2 rounded-full text-sm font-heading font-bold transition-colors duration-150 ${
             i === 0
-              ? 'bg-gold text-charcoal'
+              ? 'bg-gold text-white active-filter'
               : 'border border-white/10 text-ink-muted hover:border-gold hover:text-gold'
           }`}
         >
@@ -68,16 +69,51 @@ const categories = ['All', 'Coaching', 'Nutrition', 'Performance'];
       ))}
     </div>
 
-    <!-- Featured post -->
-    <div class="mb-8">
-      <BlogCard {...posts[0]} featured />
-    </div>
+    <!-- Post grid -->
+    <div id="blog-grid">
+      <!-- Featured post -->
+      <div class="mb-8" data-category="Coaching">
+        <BlogCard {...posts[0]} featured />
+      </div>
 
-    <!-- Remaining posts -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {posts.slice(1).map((post) => (
-        <BlogCard {...post} />
-      ))}
+      <!-- Remaining posts -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {posts.slice(1).map((post) => (
+          <div data-category={post.category}>
+            <BlogCard {...post} />
+          </div>
+        ))}
+      </div>
     </div>
   </Section>
 </Layout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function() {
+    var filterBtns = document.querySelectorAll('.filter-btn');
+    var postContainers = document.querySelectorAll('#blog-grid [data-category]');
+
+    filterBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var cat = this.getAttribute('data-category');
+
+        // Update active button
+        filterBtns.forEach(function(b) {
+          b.classList.remove('bg-gold', 'text-white', 'active-filter');
+          b.classList.add('border', 'border-white/10', 'text-ink-muted');
+        });
+        this.classList.add('bg-gold', 'text-white', 'active-filter');
+        this.classList.remove('border', 'border-white/10', 'text-ink-muted');
+
+        // Filter posts
+        postContainers.forEach(function(el) {
+          if (cat === 'All' || el.getAttribute('data-category') === cat) {
+            el.style.display = '';
+          } else {
+            el.style.display = 'none';
+          }
+        });
+      });
+    });
+  });
+</script>

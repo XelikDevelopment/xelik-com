@@ -71,17 +71,14 @@ const faqs = [
 
 const features = [
   {
-    icon: '🧠',
     title: 'Mentorship',
     body: 'Get paired with Noah and Zaine for direct mentorship on programming, client communication, and building your business. Real guidance from coaches who have built this from scratch.',
   },
   {
-    icon: '⚙',
     title: 'Technology',
     body: 'Trainerize-powered program delivery, client check-in automation, and progress tracking built in. Stop building your own systems and spend more time coaching.',
   },
   {
-    icon: '👥',
     title: 'Community',
     body: 'Join a network of coaches who share knowledge, refer clients, and hold each other accountable. The Xelik community is an asset you keep building for as long as you coach.',
   },
@@ -131,24 +128,15 @@ const steps = [
     </div>
   </Hero>
 
-  <!-- What Xelik Gives Coaches -->
+  <!-- Coach profiles (SECOND, right after hero) -->
   <Section bg="surface">
-    <div class="text-center mb-14 animate-on-scroll">
-      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">The Xelik Advantage</p>
-      <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">What You Get When You Coach with Xelik</h2>
-    </div>
-    <FeatureGrid features={features} cols={3} />
-  </Section>
-
-  <!-- Coach profiles -->
-  <Section bg="dark">
     <div class="text-center mb-14 animate-on-scroll">
       <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">The Team</p>
       <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">Meet the Lead Coaches</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-      <div class="rounded-2xl border border-white/8 bg-surface/50 p-8 flex flex-col items-center text-center animate-on-scroll">
-        <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-gold/30 bg-charcoal mb-5 shrink-0">
+      <div class="rounded-2xl border border-white/8 bg-charcoal p-8 flex flex-col items-center text-center animate-on-scroll">
+        <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-gold/30 bg-surface mb-5 shrink-0">
           <img src="/founder-noah.svg" alt="Noah McCashland, head coach at Xelik" class="w-full h-full object-cover" loading="lazy" />
         </div>
         <h3 class="font-heading font-bold text-xl text-ink mb-1">Noah McCashland</h3>
@@ -156,8 +144,8 @@ const steps = [
         <p class="text-ink-muted text-sm leading-7 mb-5">Noah brings a computer science background and years of athlete experience to every coaching system he builds. He built the Xelik tech stack specifically to remove friction from online coaching so coaches can spend less time on admin and more time delivering results.</p>
         <Button href="/about" variant="secondary" size="sm">Full Bio</Button>
       </div>
-      <div class="rounded-2xl border border-white/8 bg-surface/50 p-8 flex flex-col items-center text-center animate-on-scroll delay-200">
-        <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-gold/30 bg-charcoal mb-5 shrink-0">
+      <div class="rounded-2xl border border-white/8 bg-charcoal p-8 flex flex-col items-center text-center animate-on-scroll delay-200">
+        <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-gold/30 bg-surface mb-5 shrink-0">
           <img src="/founder-zaine.svg" alt="Zaine Gallagher, head nutrition coach at Xelik" class="w-full h-full object-cover" loading="lazy" />
         </div>
         <h3 class="font-heading font-bold text-xl text-ink mb-1">Zaine Gallagher</h3>
@@ -166,6 +154,15 @@ const steps = [
         <Button href="/about" variant="secondary" size="sm">Full Bio</Button>
       </div>
     </div>
+  </Section>
+
+  <!-- What Xelik Gives Coaches (THIRD) -->
+  <Section bg="dark">
+    <div class="text-center mb-14 animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">The Xelik Advantage</p>
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">What You Get When You Coach with Xelik</h2>
+    </div>
+    <FeatureGrid features={features} cols={3} />
   </Section>
 
   <!-- How to Join -->

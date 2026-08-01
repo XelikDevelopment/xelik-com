@@ -9,7 +9,7 @@ interface Props {
 const {
   eyebrow,
   bgImage,
-  minHeight = 'min-h-[85vh]',
+  minHeight = 'min-h-[60vh]',
   centered = true,
 } = Astro.props;
 ---
@@ -23,8 +23,8 @@ const {
   <!-- Geometric accent -->
   <div class="absolute right-0 top-0 w-1/2 h-full pointer-events-none overflow-hidden" aria-hidden="true">
     <svg viewBox="0 0 600 800" class="absolute right-0 top-0 h-full w-auto opacity-5" fill="none">
-      <polygon points="200,0 600,0 600,800 400,800" fill="#D3AF37" />
-      <polygon points="350,0 600,0 600,400" fill="#D3AF37" opacity="0.5" />
+      <polygon points="200,0 600,0 600,800 400,800" fill="#CC1C1C" />
+      <polygon points="350,0 600,0 600,400" fill="#CC1C1C" opacity="0.5" />
     </svg>
   </div>
 

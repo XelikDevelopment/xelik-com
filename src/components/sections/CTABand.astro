@@ -18,9 +18,9 @@ const {
 } = Astro.props;
 
 const bg = variant === 'gold' ? 'bg-gold' : 'bg-surface';
-const textMain = variant === 'gold' ? 'text-charcoal' : 'text-ink';
-const textSub = variant === 'gold' ? 'text-charcoal/70' : 'text-ink-muted';
-const primaryVariant = variant === 'gold' ? 'secondary' : 'primary';
+const textMain = variant === 'gold' ? 'text-white' : 'text-ink';
+const textSub = variant === 'gold' ? 'text-white/80' : 'text-ink-muted';
+const primaryVariant = variant === 'gold' ? 'ghost' : 'primary';
 ---
 
 <section class={`py-20 ${bg}`}>

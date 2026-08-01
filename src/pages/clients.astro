@@ -84,22 +84,18 @@ const faqs = [
 
 const clientTypes = [
   {
-    icon: '🌱',
     title: 'Fitness Beginners',
     body: 'Never worked with a coach before? That is exactly where Xelik starts. We build your foundation right so you avoid the injuries and plateaus that derail most beginners.',
   },
   {
-    icon: '⚡',
     title: 'Performance-Driven Athletes',
     body: 'Competing, sport-specific goals, or advanced periodization needs. Our coaches specialize in getting serious athletes to the next level without burning them out.',
   },
   {
-    icon: '🔄',
     title: 'Habit and Lifestyle Changers',
     body: 'You know what to do, but you are not doing it consistently. Xelik coaches build the accountability structure and nutrition strategy to make consistency your default mode.',
   },
   {
-    icon: '⏱',
     title: 'Busy Professionals',
     body: 'Limited time does not mean limited results. We build efficient programs that fit your schedule and deliver maximum return on every hour you put in.',
   },
@@ -107,32 +103,26 @@ const clientTypes = [
 
 const features = [
   {
-    icon: '📋',
     title: 'Personalized Program',
     body: 'Built for your body, your goals, and your equipment. Not a template with your name on it.',
   },
   {
-    icon: '🥗',
     title: 'Nutrition Guidance',
     body: 'Macro targets, meal timing, and practical strategies you can actually follow long-term.',
   },
   {
-    icon: '📆',
     title: 'Coach Check-ins',
     body: 'Weekly check-ins with your coach to review progress, adjust the plan, and keep momentum.',
   },
   {
-    icon: '📊',
     title: 'Progress Tracking',
     body: 'Trainerize tracks your training logs, body measurements, and fitness benchmarks automatically.',
   },
   {
-    icon: '👥',
     title: 'Community Access',
     body: 'Join the Xelik community of clients and coaches for motivation, accountability, and shared learning.',
   },
   {
-    icon: '♾',
     title: 'Long-Term Focus',
     body: 'We do not build 6-week programs. We build habits and systems that work for years.',
   },
@@ -172,6 +162,16 @@ const testimonials = [
     result: 'Back pain eliminated, squatting 225 lbs',
     initials: 'MT',
   },
+];
+
+const transformationPhotos = [
+  'https://storage.googleapis.com/msgsndr/bRbAwAiEdSDh3EwVlp6g/media/e0b61f1e-2526-4fe6-93d1-5fe113b1f592.jpeg',
+  'https://storage.googleapis.com/msgsndr/bRbAwAiEdSDh3EwVlp6g/media/84a34147-194b-433d-b26c-bb8706746be5.jpeg',
+  'https://storage.googleapis.com/msgsndr/bRbAwAiEdSDh3EwVlp6g/media/29f27a38-2ef6-418d-bd2c-0a32b57a7ace.jpeg',
+  'https://storage.googleapis.com/msgsndr/bRbAwAiEdSDh3EwVlp6g/media/dc6149a7-5098-47e7-8be3-01f574d447e2.jpeg',
+  'https://storage.googleapis.com/msgsndr/tiCr7zNVvBNjMd9a1yCe/media/68cd6d2230c733d825a76772.jpeg',
+  'https://storage.googleapis.com/msgsndr/tiCr7zNVvBNjMd9a1yCe/media/68cd6d88b967e9cd8154e0a0.jpeg',
+  'https://storage.googleapis.com/msgsndr/tiCr7zNVvBNjMd9a1yCe/media/68cb4b0af411f308abf4560b.jpeg',
 ];
 ---
 
@@ -220,8 +220,28 @@ const testimonials = [
     />
   </Section>
 
-  <!-- Process -->
+  <!-- Transformations -->
   <Section bg="dark">
+    <div class="text-center mb-14 animate-on-scroll">
+      <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">Client Transformations</p>
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-ink">Real People. Real Results.</h2>
+      <p class="text-ink-muted text-base mt-4 max-w-xl mx-auto">Every transformation below started with a conversation and a plan built specifically for that person.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+      {transformationPhotos.map((src, i) => (
+        <div class="aspect-square overflow-hidden rounded-lg bg-surface/50 animate-on-scroll" style={`transition-delay: ${i * 80}ms`}>
+          <img src={src} alt={`Xelik client transformation ${i + 1}`} class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+        </div>
+      ))}
+      <div class="aspect-square rounded-lg bg-gold/10 border border-gold/20 flex flex-col items-center justify-center p-4 animate-on-scroll">
+        <p class="font-heading font-bold text-gold text-lg text-center">500+ Results</p>
+        <p class="text-ink-muted text-xs text-center mt-2">And counting</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Process -->
+  <Section bg="surface">
     <NumberedProcess
       eyebrow="Getting Started"
       heading="How It Works"
@@ -230,7 +250,7 @@ const testimonials = [
   </Section>
 
   <!-- FAQ -->
-  <Section bg="surface">
+  <Section bg="dark">
     <FAQAccordion
       eyebrow="Your Questions"
       heading="Frequently Asked Questions"
@@ -239,7 +259,7 @@ const testimonials = [
   </Section>
 
   <!-- Form -->
-  <Section bg="dark" id="signup">
+  <Section bg="surface" id="signup">
     <div class="text-center mb-10 animate-on-scroll">
       <p class="font-heading font-bold text-gold text-sm uppercase tracking-widest mb-3">Get Started</p>
       <h2 class="font-heading font-bold text-3xl text-ink mb-4">Sign Up for Coaching</h2>

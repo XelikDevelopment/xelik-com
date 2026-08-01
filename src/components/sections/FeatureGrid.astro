@@ -1,6 +1,6 @@
 ---
 interface Feature {
-  icon: string;
+  icon?: string;
   title: string;
   body: string;
 }
@@ -15,13 +15,16 @@ const gridCols = cols === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
 ---
 
 <div class={`grid grid-cols-1 ${gridCols} gap-8`}>
-  {features.map(({ icon, title, body }, i) => (
-    <div class={`animate-on-scroll delay-${i * 100}`}>
-      <div class="w-12 h-12 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center mb-5 text-2xl">
-        {icon}
+  {features.map(({ title, body }, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    return (
+      <div class={`animate-on-scroll`} style={`transition-delay: ${i * 100}ms`}>
+        <div class="border-t-2 border-gold/60 pt-6 mb-4">
+          <span class="font-heading font-bold text-xs text-gold tracking-widest">{num}</span>
+        </div>
+        <h3 class="font-heading font-bold text-lg text-ink mb-3">{title}</h3>
+        <p class="text-ink-muted text-sm leading-7">{body}</p>
       </div>
-      <h3 class="font-heading font-bold text-lg text-ink mb-3">{title}</h3>
-      <p class="text-ink-muted text-sm leading-7">{body}</p>
-    </div>
-  ))}
+    );
+  })}
 </div>
