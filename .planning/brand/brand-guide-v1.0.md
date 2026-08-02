@@ -79,6 +79,11 @@ Anti-patterns to avoid in all copy:
 - Excessive punctuation (!!! or ALL CAPS urgency)
 - Vague outcomes without specifics
 - Bro culture language
+- AI-generated-sounding copy: generic superlatives ("cutting-edge", "elevate your journey", "unlock your potential"), lists of 3 identical-length bullet points, corporate filler, anything that sounds written by a content farm
+- Passive constructions that remove Noah and Zaine as real humans with real opinions
+- Hedging language ("may help", "could potentially", "designed to support")
+
+Anti-AI rule (HARD): Every page must read as if a specific human wrote it with specific knowledge. Concrete over abstract. Sentences that could only apply to Xelik, not any coaching company. If a sentence works equally well on a competitor's site, rewrite it.
 
 ---
 

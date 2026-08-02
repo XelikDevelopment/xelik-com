@@ -294,6 +294,7 @@ Derived from brand tokens + inspiration sites (thegrind.nl, fitbody.nl):
 - Geometric SVG decorative elements: Angular, XE-inspired, subtle. Gold or white at low opacity.
 - Spacing: Generous. Desktop section padding 80-120px vertical. Mobile 48-64px.
 - Max content width: 1200px. Centered.
+- Anti-AI rule (HARD): All copy must read as human-specific. No generic superlatives, no uniform bullet lists, no coaching-industry boilerplate. Every sentence must be something only Xelik could say. If it reads like it came from a template, rewrite it.
 
 ---
 
