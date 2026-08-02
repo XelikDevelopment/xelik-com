@@ -31,11 +31,14 @@ Used as the main background across the site. The site is a dark-mode-first desig
 Secondary dark (dark gray): #3B3B45
 Card backgrounds, secondary sections, subtle differentiation from primary dark.
 
-Gold accent: #D3AF37
-The brand accent. Used in the logo on dark backgrounds, CTAs, and highlights. This is the visual signal for action.
+Crimson accent: #CC1C1C
+The brand accent. Used in CTAs, highlights, active nav states, and numbered steps. This is the visual signal for action. Named "gold" in the Tailwind config for historical reasons — the visual intent is crimson red.
 
-Gold alt: #D1B034
-Hover states and secondary gold applications.
+Crimson light: #E03333
+Hover states on crimson elements.
+
+Crimson dark: #A01010
+Pressed states and depth variation.
 
 White: #FFFFFF
 Text on dark backgrounds. Logo mark on dark. Light section backgrounds.
@@ -45,7 +48,7 @@ Muted body text on dark backgrounds. Borders. Secondary text.
 
 The site is dark-first. Light sections exist but are secondary. The Astro build should maintain this: charcoal background default, white sections for contrast moments, gold for action.
 
-CTA pattern: Gold background (#D3AF37) with charcoal text (#23232D). High contrast, distinctive.
+CTA pattern: Crimson background (#CC1C1C) with white text (#FFFFFF). High contrast, action-coded.
 
 ---
 
@@ -93,7 +96,7 @@ Inherits:
 - Dark-first color palette (#23232D primary)
 - XE geometric mark and all existing logo variants
 - Montserrat + Open Sans type stack
-- Gold accent (#D3AF37) as the action color
+- Crimson accent (#CC1C1C) as the action color
 - Founder SVG portraits
 
 Changes:
