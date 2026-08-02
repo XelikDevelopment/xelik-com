@@ -3,13 +3,12 @@ import Layout from '../components/layout/Layout.astro';
 import Hero from '../components/sections/Hero.astro';
 import Section from '../components/ui/Section.astro';
 import Button from '../components/ui/Button.astro';
-import NumberedProcess from '../components/sections/NumberedProcess.astro';
+import XelikProcess from '../components/sections/XelikProcess';
 import TestimonialGrid from '../components/sections/TestimonialGrid.astro';
 import StatBar from '../components/sections/StatBar.astro';
 import ValueCards from '../components/sections/ValueCards.astro';
 import FAQAccordion from '../components/sections/FAQAccordion.astro';
 import CTABand from '../components/sections/CTABand.astro';
-import GHLEmbed from '../components/content/GHLEmbed.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 
 const orgSchema = {
@@ -99,34 +98,6 @@ const faqs = [
   },
 ];
 
-const twoSidedFeatures = [
-  {
-    icon: '🏋',
-    title: 'Find Your Coach',
-    body: 'Get matched with a certified coach who builds your personalized training and nutrition plan. Train on your schedule, check in weekly, and see real results.',
-  },
-  {
-    icon: '🎯',
-    title: 'Grow Your Coaching Business',
-    body: 'Xelik gives coaches the mentorship, technology stack, and community to build a thriving online coaching practice from day one.',
-  },
-];
-
-const steps = [
-  {
-    title: 'Match with a Coach',
-    body: 'Tell us your goals and we pair you with the right Xelik coach for your fitness level, schedule, and lifestyle.',
-  },
-  {
-    title: 'Get Your Personalized Plan',
-    body: 'Your coach builds a customized training and nutrition program delivered through the Trainerize platform, built for you alone.',
-  },
-  {
-    title: 'Train and Level Up',
-    body: 'Follow your plan, check in with your coach weekly, and track real progress. Adjust as you grow.',
-  },
-];
-
 const testimonials = [
   {
     quote: 'Xelik changed my relationship with the gym. My coach understood exactly where I was starting from and built a program that actually fit my life.',
@@ -150,17 +121,14 @@ const testimonials = [
 
 const values = [
   {
-    icon: '♾',
     title: 'Longevity',
     body: 'We build programs that keep you healthy and performing for decades, not just the next 12 weeks. Sustainability is built into every plan we write.',
   },
   {
-    icon: '🤝',
     title: 'Integrity',
     body: 'We say what we mean and mean what we say. Honest programming, honest progress, honest feedback. No shortcuts, no shortcuts culture.',
   },
   {
-    icon: '🌱',
     title: 'Sustainability',
     body: 'Crash diets and brutal programs fail. We coach lifestyle habits that compound over time so results stay with you long after the program ends.',
   },
@@ -182,7 +150,10 @@ const stats = [
   <JsonLd schema={faqSchema} />
 
   <!-- Hero -->
-  <Hero eyebrow="Online Fitness Coaching">
+  <Hero eyebrow="Online Fitness Coaching" minHeight="min-h-[65vh]">
+    <div class="mb-6 animate-on-scroll">
+      <img src="/xelik-wordmark-white.png" alt="Xelik" class="h-14 w-auto mx-auto" width="1330" height="506" />
+    </div>
     <h1 class="font-heading font-extrabold text-4xl md:text-6xl lg:text-7xl text-ink leading-tight mb-6 max-w-3xl mx-auto">
       Empower Your<br />
       <span class="text-gold">Best Self</span>
@@ -190,18 +161,9 @@ const stats = [
     <p class="text-ink-muted text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-8">
       Whether you want to transform yourself or guide others, Xelik connects coaches and clients through mentorship, tools, and community.
     </p>
-    <div class="flex flex-wrap justify-center gap-4 mb-16">
+    <div class="flex flex-wrap justify-center gap-4">
       <Button href="/clients" variant="primary" size="lg">Sign Up for Coaching</Button>
       <Button href="/coaches" variant="secondary" size="lg">Become a Coach</Button>
-    </div>
-
-    <!-- Quick social proof -->
-    <div class="flex flex-wrap justify-center gap-8 text-sm text-ink-muted">
-      <span class="flex items-center gap-2">
-        <span class="text-gold">★★★★★</span> 4.9 avg client rating
-      </span>
-      <span>500+ clients coached</span>
-      <span>12+ certified coaches</span>
     </div>
   </Hero>
 
@@ -216,13 +178,13 @@ const stats = [
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div class="rounded-2xl border border-white/8 bg-charcoal p-8 animate-on-scroll">
-        <div class="w-12 h-12 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center mb-5 text-2xl">🏋</div>
+        <div class="w-1 h-12 rounded-full bg-gold mb-5" aria-hidden="true"></div>
         <h3 class="font-heading font-bold text-xl text-ink mb-3">Find Your Coach</h3>
         <p class="text-ink-muted text-sm leading-7 mb-6">Get matched with a certified coach who builds your personalized training and nutrition plan. Train on your schedule, check in weekly, and see real results that compound over time.</p>
         <Button href="/clients" variant="primary" size="md">Start Your Journey</Button>
       </div>
       <div class="rounded-2xl border border-white/8 bg-charcoal p-8 animate-on-scroll delay-200">
-        <div class="w-12 h-12 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center mb-5 text-2xl">🎯</div>
+        <div class="w-1 h-12 rounded-full bg-gold mb-5" aria-hidden="true"></div>
         <h3 class="font-heading font-bold text-xl text-ink mb-3">Grow Your Coaching Business</h3>
         <p class="text-ink-muted text-sm leading-7 mb-6">Xelik gives coaches the mentorship, technology stack, and community to build a thriving online coaching practice. Stop guessing. Start scaling with systems that work.</p>
         <Button href="/coaches" variant="secondary" size="md">Apply to Coach</Button>
@@ -232,11 +194,7 @@ const stats = [
 
   <!-- How it works -->
   <Section bg="dark">
-    <NumberedProcess
-      eyebrow="The Process"
-      heading="How Xelik Works"
-      steps={steps}
-    />
+    <XelikProcess client:load />
   </Section>
 
   <!-- Testimonials -->

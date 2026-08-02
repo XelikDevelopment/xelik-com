@@ -1,15 +1,25 @@
 # State: Xelik.com Rebuild
 
-Stage: 4 of 5 (Validate)
-Status: PASSED. Awaiting Stage 5 (Deploy).
-Last activity: 2026-07-31
-Progress: [########░░] 80%
+Stage: 5 of 5 (Deploy)
+Status: LIVE. xelik.com is on Cloudflare Pages.
+Last activity: 2026-08-01
+Progress: [##########] 100%
 Build: CLEAN | Lighthouse: 99/100/100/100
 
 Stage 1: Approved 2026-07-31
   - Nav logo: white XE mark transparent (xe-mark-white-transparent.png)
   - Brand tokens locked
   - Inspirations: thegrind.nl, fitbody.nl, eatnaked.co (pending screenshot)
+
+Stage 5: LIVE 2026-08-01
+  - GitHub repo: XelikDevelopment/xelik-com (main branch)
+  - Cloudflare Pages: xelik-com.pages.dev
+  - Custom domains: xelik.com + www.xelik.com (both proxied)
+  - DNS cutover: root A -> CNAME xelik-com.pages.dev, www CNAME -> xelik-com.pages.dev
+  - Email MX records (Google Workspace, Mailgun, Zoho): untouched
+  - 301 redirect /we-are-xe -> /about: verified working
+  - All 9 pages: HTTP 200 confirmed
+  - Remaining: GA4 Measurement ID (G-PLACEHOLDER in BaseHead.astro, site works without it)
 
 Stage 4: PASSED 2026-07-31
   - TypeScript check: 0 errors, 0 warnings

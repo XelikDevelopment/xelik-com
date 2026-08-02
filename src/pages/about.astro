@@ -2,7 +2,6 @@
 import Layout from '../components/layout/Layout.astro';
 import Hero from '../components/sections/Hero.astro';
 import Section from '../components/ui/Section.astro';
-import Button from '../components/ui/Button.astro';
 import ValueCards from '../components/sections/ValueCards.astro';
 import CTABand from '../components/sections/CTABand.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
@@ -73,7 +72,7 @@ const values = [
   <BreadcrumbList crumbs={[{ name: 'Home', href: '/' }, { name: 'About', href: '/about' }]} />
 
   <!-- Hero -->
-  <Hero eyebrow="Our Story">
+  <Hero eyebrow="Our Story" minHeight="min-h-[50vh]">
     <h1 class="font-heading font-extrabold text-4xl md:text-6xl text-ink mb-6 max-w-2xl mx-auto leading-tight">
       We Are <span class="text-gold">XE</span>
     </h1>

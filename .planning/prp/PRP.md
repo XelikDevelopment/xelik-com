@@ -286,14 +286,15 @@ Based on Noah's inspiration references (thegrind.nl, fitbody.nl, eatnaked.co):
 Derived from brand tokens + inspiration sites (thegrind.nl, fitbody.nl):
 
 - Dark-first layout. Charcoal (#23232D) as the default background.
-- Gold (#D3AF37) as the single accent. CTAs, highlights, numbered steps, active states. No other accent.
-- White XE mark (transparent PNG) in nav. Gold XE mark in hero and social contexts.
+- Crimson (#CC1C1C) as the single accent. CTAs, highlights, numbered steps, active states. No other accent.
+- White XE mark (transparent PNG) in nav. Crimson XE mark in hero and social contexts.
 - Montserrat 700-800 for headlines. Open Sans 400-500 for body.
 - Section rhythm: alternate charcoal and dark-gray (#3B3B45) backgrounds. Occasional white section for high-contrast moment.
 - Photography: Real people training. Authentic. Not stock.
 - Geometric SVG decorative elements: Angular, XE-inspired, subtle. Gold or white at low opacity.
 - Spacing: Generous. Desktop section padding 80-120px vertical. Mobile 48-64px.
 - Max content width: 1200px. Centered.
+- Anti-AI rule (HARD): All copy must read as human-specific. No generic superlatives, no uniform bullet lists, no coaching-industry boilerplate. Every sentence must be something only Xelik could say. If it reads like it came from a template, rewrite it.
 
 ---
 
